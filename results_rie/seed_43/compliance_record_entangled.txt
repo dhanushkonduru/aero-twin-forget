@@ -1,0 +1,12 @@
+  decision                : REFUSED at feasibility probe
+  owner                   : Plant-owned
+  unlearning_group        : UG-40
+  sensitivity             : SD1
+  resolve_ms              : 5.400750000262633
+  assets                  : 130
+  readings                : 26901
+  separability            : 0.017170387046671974
+  threshold               : 0.15
+  note                    : refused before unlearning: separability 0.017 < 0.15, so the owner's influence cannot be removed without degrading owners with the same physics; route to retraining
+  served_model_replaced   : False
+  monitoring_interrupted  : False

@@ -1,0 +1,29 @@
+==================================================================
+  ERASURE DECISION RECORD
+==================================================================
+  Requesting party      : Supplier B
+  Unlearning group      : UG-24 (SD3)
+  Scope resolved in     : 6.3 ms
+  Assets removed        : 100
+  Readings removed      : 24720
+  Assets retained       : 360
+  Separability          : separable (0.529)
+
+  Procedure             : npo at strength 2.0
+  Attempts required     : 3
+
+  VERIFICATION
+    ForgetScore         : 1.000
+    UtilityScore        : 0.997
+    Trust               : 0.998
+    Relearn recovered   : 0.866
+    Membership AUC      : 0.512
+
+  Gate decision         : REJECTED
+
+  OPERATIONAL COST
+    Selective removal   : 4.2 s
+    Full retraining     : 50.2 s
+    Speed-up            : 11.9x
+    Monitoring halted   : no
+==================================================================

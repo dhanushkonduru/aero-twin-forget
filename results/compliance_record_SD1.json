@@ -1,0 +1,56 @@
+{
+  "request_owner": "Plant-owned",
+  "unlearning_group": "UG-40",
+  "sensitivity": "SD1",
+  "resolve_ms": 5.503000000317115,
+  "assets_removed": 130,
+  "readings_removed": 26901,
+  "assets_retained": 330,
+  "method": "npo",
+  "strength": 1.0,
+  "attempts": 3,
+  "verification": {
+    "method": "npo",
+    "strength": 1.0,
+    "forget_rmse": 21.33,
+    "retain_rmse": 18.16,
+    "F": 1.0,
+    "U": 0.984,
+    "trust": 0.992,
+    "relearn_recovered": 0.106,
+    "mia_auc": 0.32,
+    "seconds": 2.8
+  },
+  "gate": {
+    "forget_score": {
+      "value": 1.0,
+      "requirement": ">= 0.45",
+      "pass": true
+    },
+    "utility_score": {
+      "value": 0.9837,
+      "requirement": ">= 0.85",
+      "pass": true
+    },
+    "trust": {
+      "value": 0.9918,
+      "requirement": ">= 0.55",
+      "pass": true
+    },
+    "relearn_excess": {
+      "value": 0.1063,
+      "requirement": "<= 0.7",
+      "pass": true
+    },
+    "mia_auc": {
+      "value": 0.3202,
+      "requirement": "<= 0.65",
+      "pass": true
+    }
+  },
+  "accepted": true,
+  "unlearn_seconds": 2.82711958300024,
+  "retrain_seconds_avoided": 53.63659845799884,
+  "monitoring_interrupted": false,
+  "timestamp": 1785827136.913086
+}

@@ -1,0 +1,29 @@
+==================================================================
+  ERASURE DECISION RECORD
+==================================================================
+  Requesting party      : Supplier A
+  Unlearning group      : UG-11 (SD1)
+  Scope resolved in     : 4.5 ms
+  Assets removed        : 100
+  Readings removed      : 20631
+  Assets retained       : 360
+  Separability          : separable (0.468)
+
+  Procedure             : npo at strength 0.5
+  Attempts required     : 3
+
+  VERIFICATION
+    ForgetScore         : 1.000
+    UtilityScore        : 1.000
+    Trust               : 1.000
+    Relearn recovered   : 0.738
+    Membership AUC      : 0.512
+
+  Gate decision         : REJECTED
+
+  OPERATIONAL COST
+    Selective removal   : 1.3 s
+    Full retraining     : 51.7 s
+    Speed-up            : 39.7x
+    Monitoring halted   : no
+==================================================================

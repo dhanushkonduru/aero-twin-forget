@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>twin-forget · digital twin console</title>
+<style>
+:root{
+  --navy:#12283F; --panel:#18334F; --line:#27455F; --ink:#E8F0F7;
+  --muted:#8FA6BC; --blue:#3E9BD8; --amber:#E8A33D; --teal:#2BB3A3;
+  --green:#3FB874; --red:#D9534F; --violet:#9B7BD4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:var(--navy); color:var(--ink); min-height:100vh;
+}
+header{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  padding:14px 20px;border-bottom:1px solid var(--line);background:#0E2033;
+  position:sticky;top:0;z-index:20;
+}
+h1{font-size:16px;font-weight:700;letter-spacing:.2px}
+h1 span{color:var(--muted);font-weight:400}
+.stat{font-size:11px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.5px}
+.stat b{display:block;font-size:17px;color:var(--ink);
+  font-variant-numeric:tabular-nums;letter-spacing:0}
+.spacer{flex:1}
+button{
+  font:inherit;font-weight:600;font-size:12.5px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  padding:7px 14px;border-radius:7px;transition:.15s;
+}
+button:hover{background:#22415F;border-color:#3A6488}
+button.go{background:var(--blue);border-color:var(--blue);color:#08192A}
+button.go:hover{filter:brightness(1.12)}
+button.danger{background:var(--red);border-color:var(--red);color:#fff}
+button.danger:hover{filter:brightness(1.1)}
+button:disabled{opacity:.4;cursor:not-allowed}
+main{display:grid;grid-template-columns:1fr 360px;gap:0;
+  height:calc(100vh - 60px)}
+#fleet{padding:16px 20px;overflow:auto}
+aside{border-left:1px solid var(--line);background:#0E2033;padding:16px 18px;
+  overflow:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px;font-size:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;
+  margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));
+  gap:4px}
+.cell{
+  aspect-ratio:1;border-radius:4px;cursor:pointer;position:relative;
+  border:1px solid rgba(255,255,255,.07);transition:transform .1s;
+}
+.cell:hover{transform:scale(1.28);z-index:5;
+  box-shadow:0 0 0 2px var(--ink)}
+.cell.sel{box-shadow:0 0 0 2px var(--ink);transform:scale(1.2);z-index:4}
+.cell.erased{opacity:.16;filter:grayscale(1)}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--muted);margin:0 0 10px;font-weight:600}
+.row{display:flex;justify-content:space-between;padding:5px 0;
+  border-bottom:1px solid var(--line);font-size:13px}
+.row span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;
+  font-weight:700}
+.bar{height:7px;border-radius:4px;background:#22415F;overflow:hidden;
+  margin:5px 0 10px}
+.bar i{display:block;height:100%;border-radius:4px}
+.chan{display:flex;align-items:center;gap:7px;margin:5px 0;font-size:12px}
+.chan em{width:52px;color:var(--muted);font-style:normal}
+.chan div{flex:1;height:6px;background:#22415F;border-radius:3px;
+  overflow:hidden}
+.chan div i{display:block;height:100%}
+.chan b{width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  padding:12px 14px;margin-bottom:14px}
+select{font:inherit;font-size:12.5px;background:var(--panel);color:var(--ink);
+  border:1px solid var(--line);border-radius:7px;padding:7px 10px;width:100%}
+#log{font:11.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;
+  white-space:pre-wrap;color:var(--muted);max-height:230px;overflow:auto}
+#log b{color:var(--ink)}
+#log .ok{color:var(--green)}
+#log .no{color:var(--red)}
+.muted{color:var(--muted);font-size:12px}
+
+/* ---- engine view ---- */
+#engine-wrap{position:fixed;inset:0;background:rgba(6,16,28,.93);z-index:50;
+  display:none;align-items:center;justify-content:center;padding:22px}
+#engine-wrap.on{display:flex}
+#engine{width:min(1180px,96vw);max-height:94vh;overflow:auto;
+  background:linear-gradient(160deg,#0F2438,#0B1B2B);
+  border:1px solid var(--line);border-radius:14px;padding:18px 22px 22px;
+  box-shadow:0 26px 70px rgba(0,0,0,.6)}
+.ehead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-bottom:12px}
+.ehead h3{font-size:17px;font-weight:700}
+.ehead .spacer{flex:1}
+.egrid{display:grid;grid-template-columns:1fr 260px;gap:18px}
+.gauge{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:11px 13px;margin-bottom:10px}
+.gauge .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--muted)}
+.gauge .v{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;
+  line-height:1.25}
+.gauge .v small{font-size:12px;color:var(--muted);font-weight:500}
+.sparkbox{height:44px;margin-top:4px}
+svg text{font-family:inherit}
+.slist{max-height:210px;overflow:auto;margin-top:4px}
+.srow{display:flex;align-items:center;gap:8px;font-size:11.5px;
+  padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.srow em{font-style:normal;width:64px;color:var(--ink);font-weight:600}
+.srow span{flex:1;color:var(--muted)}
+.srow b{font-variant-numeric:tabular-nums;width:52px;text-align:right}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+
+#e3d{position:relative;width:100%;height:470px;border-radius:11px;
+  background:
+    radial-gradient(90% 120% at 12% 8%, rgba(20,120,118,.42) 0%,
+                    rgba(8,40,48,.20) 45%, rgba(0,0,0,0) 70%),
+    linear-gradient(135deg,#062B2E 0%,#04171E 42%,#03080D 100%);
+  border:1px solid #14424A;overflow:hidden}
+.c3d-label{position:absolute;top:0;left:0}
+/* instrument panel callout: title bar, metric rows, live trace */
+.holo-label{position:absolute;top:0;left:0;opacity:0;width:150px;
+  transition:opacity .32s ease;will-change:transform;
+  border:1px solid rgba(47,230,224,.42);border-radius:3px;
+  background:linear-gradient(160deg,rgba(5,36,43,.90),rgba(3,20,27,.74));
+  box-shadow:0 0 0 1px rgba(4,20,26,.7),0 4px 18px rgba(0,0,0,.45),
+             inset 0 0 22px rgba(47,230,224,.06);
+  backdrop-filter:blur(2px)}
+.on .holo-label{opacity:1}
+.holo-label h4{display:flex;align-items:center;gap:5px;margin:0;
+  padding:4px 7px;font-size:9.5px;font-weight:800;letter-spacing:.6px;
+  color:#EAFEFF;text-transform:uppercase;line-height:1.3;
+  border-bottom:1px solid rgba(47,230,224,.30);
+  background:linear-gradient(90deg,rgba(47,230,224,.20),rgba(47,230,224,.02));
+  text-shadow:0 0 8px rgba(47,230,224,.45)}
+.holo-label h4 i{width:5px;height:5px;flex:none;border-radius:50%;
+  background:#2FE6E0;box-shadow:0 0 7px #2FE6E0}
+.holo-label h4 u{margin-left:auto;font-style:normal;text-decoration:none;
+  font-size:8.5px;font-weight:700;color:rgba(140,226,225,.8)}
+.hl-body{padding:4px 7px 5px}
+.holo-label p{display:flex;justify-content:space-between;gap:8px;margin:0;
+  padding:1.5px 0;font-size:8.5px;font-weight:600;letter-spacing:.6px;
+  text-transform:uppercase;line-height:1.5;font-variant-numeric:tabular-nums}
+.holo-label p span{color:rgba(126,190,196,.75)}
+.holo-label p b{color:#DFFBFB;font-weight:800}
+.hl-elevated{color:#FFD27A!important}
+.hl-high{color:#FFB04A!important}
+.hl-critical{color:#FF7A6B!important}
+.holo-label[data-state="critical"]{border-color:rgba(255,122,107,.55)}
+.holo-label[data-state="critical"] h4{
+  background:linear-gradient(90deg,rgba(255,122,107,.22),rgba(255,122,107,.02));
+  border-bottom-color:rgba(255,122,107,.4)}
+.holo-label[data-state="critical"] h4 i{background:#FF7A6B;
+  box-shadow:0 0 7px #FF7A6B}
+.hl-spark{display:block;width:100%;height:22px;margin-top:3px;
+  border-top:1px solid rgba(47,230,224,.16);padding-top:2px}
+.hl-spark polyline{fill:none;stroke:rgba(47,230,224,.85);stroke-width:1;
+  vector-effect:non-scaling-stroke}
+.hl-spark circle{fill:#7CFFF9}
+.e3d-compact .holo-label{width:112px}
+.e3d-compact .holo-label h4{font-size:8px;padding:3px 5px}
+.e3d-compact .holo-label h4 u{display:none}
+.e3d-compact .hl-body{padding:3px 5px 4px}
+.e3d-compact .holo-label p{font-size:7.5px;padding:1px 0}
+.e3d-compact .hl-spark{height:16px}
+.stagebar{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 2px}
+.chip{font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;
+  border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  cursor:pointer;transition:.15s}
+.chip:hover{border-color:#3A6488;color:var(--ink)}
+.chip.on{background:#2FE6E0;border-color:#2FE6E0;color:#04222A;
+  box-shadow:0 0 14px rgba(47,230,224,.45)}
+#cmp-wrap{position:fixed;inset:0;background:rgba(3,10,16,.95);z-index:60;
+  display:none;align-items:center;justify-content:center;padding:20px}
+#cmp-wrap.on{display:flex}
+#cmp{width:min(1720px,99vw);max-height:96vh;overflow:auto;
+  background:linear-gradient(160deg,#0A2028,#050F16);
+  border:1px solid #14424A;border-radius:14px;padding:14px 14px 16px;
+  box-shadow:0 26px 70px rgba(0,0,0,.65)}
+.fleet3d{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.f3-panel{border:1px solid #14424A;border-radius:11px;overflow:hidden;
+  background:linear-gradient(150deg,#07242A,#04121A)}
+.f3-head{padding:8px 10px 0}
+.f3-pick{width:100%;font:inherit;font-size:11.5px;font-weight:600;
+  background:#0A2831;color:#DDF6F7;border:1px solid #16505A;
+  border-radius:7px;padding:5px 8px}
+.f3-meta{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 6px;
+  font-size:10.5px;font-weight:700;letter-spacing:.4px}
+.f3-meta span{padding:2px 8px;border-radius:20px;background:#0E3A44;
+  color:#9FE3E2}
+.f3-stage{position:relative;height:300px;
+  background:radial-gradient(85% 115% at 15% 8%,rgba(20,120,118,.34) 0%,
+             rgba(6,32,40,.16) 48%,rgba(0,0,0,0) 72%),
+             linear-gradient(135deg,#062B2E 0%,#04171E 45%,#03080D 100%)}
+.f3-chips{display:flex;gap:4px;flex-wrap:wrap;padding:8px 10px 4px}
+.f3-chips .chip{font-size:9.5px;padding:3px 7px;background:#0A2831;
+  border-color:#16505A;color:#7FBFC4}
+.f3-sensors{padding:4px 10px 12px;min-height:104px}
+.f3-sensors h5{font-size:10px;text-transform:uppercase;letter-spacing:.6px;
+  color:#7FBFC4;margin:0 0 5px;font-weight:700}
+.f3-row{display:flex;justify-content:space-between;font-size:11px;
+  padding:2px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.f3-row em{font-style:normal;font-weight:700;color:#DDF6F7}
+.f3-row b{font-variant-numeric:tabular-nums;color:#9FE3E2}
+.f3-hint{font-size:11px;color:#5D858B;margin:6px 0}
+/* keep three abreast on normal laptop widths; shrink rather than stack */
+@media(max-width:1280px){
+  .f3-stage{height:250px}
+  .f3-chips .chip{font-size:9px;padding:2px 6px}
+  .f3-meta{font-size:9.5px}
+}
+@media(max-width:1020px){
+  .fleet3d{gap:9px}
+  .f3-stage{height:210px}
+  .f3-meta span{padding:2px 6px}
+  .f3-sensors{min-height:76px}
+}
+@media(max-width:760px){.fleet3d{grid-template-columns:1fr}
+  .f3-stage{height:260px}}
+@media(max-width:900px){.egrid{grid-template-columns:1fr}#e3d{height:360px}}
+@media(max-width:860px){main{grid-template-columns:1fr;height:auto}
+  aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>twin&#8209;forget <span>· digital twin console</span></h1>
+  <div class="stat">assets<b id="s-assets">—</b></div>
+  <div class="stat">cycle<b id="s-clock">0</b></div>
+  <div class="stat">healthy<b id="s-healthy">—</b></div>
+  <div class="stat">erased<b id="s-erased">0</b></div>
+  <div class="spacer"></div>
+  <button id="btn-play" class="go">▶ Run telemetry</button>
+  <button id="btn-step">Step</button>
+  <button id="btn-reset">Reset</button>
+  <button id="btn-cmp">Compare 3</button>
+</header>
+
+<main>
+  <section id="fleet">
+    <div class="legend" id="legend"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <aside>
+    <div class="card" id="detail">
+      <h2>Twin detail</h2>
+      <p class="muted">Click any asset in the fleet.</p>
+    </div>
+
+    <div class="card">
+      <h2>Erasure request</h2>
+      <select id="owner-sel"></select>
+      <div style="display:flex;gap:8px;margin-top:9px">
+        <button id="btn-dry" style="flex:1">Check scope</button>
+        <button id="btn-erase" class="danger" style="flex:1">Forget owner</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Activity</h2>
+      <div id="log">ready.</div>
+    </div>
+  </aside>
+</main>
+
+<div id="cmp-wrap">
+  <div id="cmp">
+    <div class="ehead">
+      <h3>Compare engines</h3>
+      <span class="muted">three independent twins &middot; rotate and select
+        each on its own</span>
+      <div class="spacer"></div>
+      <button id="cmp-close">Close</button>
+    </div>
+    <div id="cmp-fleet"></div>
+  </div>
+</div>
+
+<div id="engine-wrap">
+  <div id="engine">
+    <div class="ehead">
+      <h3 id="e-title">Engine</h3>
+      <span class="tag" id="e-owner"></span>
+      <span class="tag" id="e-group" style="background:#22415F"></span>
+      <span class="tag" id="e-sens" style="background:#22415F"></span>
+      <div class="spacer"></div>
+      <button id="e-close">Close</button>
+    </div>
+    <div class="egrid">
+      <div>
+        <div id="e3d"></div>
+        <div class="stagebar" id="e-chips"></div>
+        <div class="muted" style="margin-top:4px">
+          drag to rotate &middot; click a component for its sensors &middot;
+          dot size = influence on the prediction, colour = deviation from normal
+        </div>
+      </div>
+      <div>
+        <div class="gauge"><div class="k">predicted life left</div>
+          <div class="v" id="e-rul">&mdash;</div></div>
+        <div class="gauge"><div class="k">health</div>
+          <div class="v" id="e-health">&mdash;</div>
+          <div class="bar"><i id="e-hbar"></i></div></div>
+        <div class="gauge"><div class="k">wear trajectory</div>
+          <svg class="sparkbox" id="e-spark" viewBox="0 0 220 44"
+               preserveAspectRatio="none"></svg></div>
+        <div class="gauge"><div class="k" id="e-slabel">sensor stations</div>
+          <div class="slist" id="e-slist"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { Engine3D, STAGES, stageForX } from '/vendor/engine3d.js';
+import { EngineFleet3D } from '/vendor/fleet3d.js';
+
+const API = '';
+const OWNER_COLOUR = {
+  'Supplier A':'#3E9BD8', 'Supplier B':'#E8A33D',
+  'Supplier C':'#2BB3A3', 'Plant-owned':'#9B7BD4'
+};
+let twins = [], selected = null, playing = false, timer = null;
+
+const $ = id => document.getElementById(id);
+const api = async (path, opts) => {
+  const r = await fetch(API + path, opts);
+  if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+  return r.json();
+};
+const post = (path, body) => api(path, {
+  method:'POST', headers:{'Content-Type':'application/json'},
+  body: JSON.stringify(body || {})
+});
+
+function log(html, cls){
+  const el = $('log');
+  const t = new Date().toLocaleTimeString('en-GB');
+  el.innerHTML = `<span class="${cls||''}">[${t}] ${html}</span>\n` + el.innerHTML;
+}
+
+function shade(hex, health){
+  // healthy = full colour, worn = dark
+  const n = parseInt(hex.slice(1),16);
+  const k = 0.26 + 0.74 * health;
+  const r = Math.round((n>>16 & 255) * k),
+        g = Math.round((n>>8 & 255) * k),
+        b = Math.round((n & 255) * k);
+  return `rgb(${r},${g},${b})`;
+}
+
+async function boot(){
+  const info = await api('/api');
+  $('s-assets').textContent = info.assets;
+  const sel = $('owner-sel');
+  const seen = [];
+  info.owners.forEach(o => {
+    if (seen.includes(o.owner)) return;
+    seen.push(o.owner);
+    const opt = document.createElement('option');
+    opt.value = o.owner;
+    opt.textContent = `${o.owner} · ${o.unlearning_group} · ${o.sensitivity}`;
+    sel.appendChild(opt);
+  });
+  $('legend').innerHTML = seen.map(o =>
+    `<span><i style="background:${OWNER_COLOUR[o]||'#888'}"></i>${o}</span>`
+  ).join('') + '<span class="muted">brightness = health · faded = erased</span>';
+  await refresh();
+  log(`fleet online · <b>${info.assets}</b> twins · ` +
+      `<b>${info.knowledge_objects.toLocaleString()}</b> provenance records`);
+}
+
+async function refresh(){
+  const d = await api('/twin/all');
+  twins = d.twins;
+  $('s-clock').textContent = d.clock;
+  $('s-healthy').textContent = twins.filter(t => t.health > .5).length;
+  $('s-erased').textContent = twins.filter(t => t.erased).length;
+  draw();
+}
+
+function draw(){
+  const g = $('grid');
+  if (g.childElementCount !== twins.length){
+    g.innerHTML = '';
+    twins.forEach(t => {
+      const c = document.createElement('div');
+      c.className = 'cell'; c.dataset.id = t.id;
+      c.onclick = () => { select(t.id); ENG.open(t.id); };
+      g.appendChild(c);
+    });
+  }
+  [...g.children].forEach((c, i) => {
+    const t = twins[i];
+    c.style.background = shade(OWNER_COLOUR[t.owner] || '#888', t.health);
+    c.className = 'cell' + (t.erased ? ' erased' : '') +
+                  (selected === t.id ? ' sel' : '');
+    c.title = `${t.owner} · asset ${t.id} · health ${(t.health*100).toFixed(0)}%`;
+  });
+}
+
+async function select(id){
+  selected = id; draw();
+  const t = twins.find(x => x.id === id);
+  const col = OWNER_COLOUR[t.owner] || '#888';
+  $('detail').innerHTML = `
+    <h2>Asset ${t.id}</h2>
+    <span class="tag" style="background:${col};color:#08192A">${t.owner}</span>
+    <span class="tag" style="background:#22415F">${t.group}</span>
+    <span class="tag" style="background:#22415F">${t.sensitivity}</span>
+    <div class="row"><span>cycle</span><span>${t.cycle}</span></div>
+    <div class="row"><span>health</span><span>${(t.health*100).toFixed(0)}%</span></div>
+    <div class="bar"><i style="width:${t.health*100}%;background:${col}"></i></div>
+    <div class="muted">loading prediction…</div>`;
+  try{
+    const p = await api('/predict/' + id);
+    const max = Math.max(...p.attribution.map(a => Math.abs(a.influence))) || 1;
+    $('detail').innerHTML += `
+      <div class="row"><span>predicted life left</span>
+        <span>${p.predicted_rul} cycles</span></div>
+      <div class="row"><span>actual</span><span>${p.actual_rul}</span></div>
+      <h2 style="margin-top:14px">Why · attribution</h2>` +
+      p.attribution.map(a => {
+        const w = Math.abs(a.influence)/max*100;
+        const c = a.influence >= 0 ? 'var(--teal)' : 'var(--amber)';
+        return `<div class="chan"><em>${a.channel}</em>
+          <div><i style="width:${w}%;background:${c}"></i></div>
+          <b>${a.influence >= 0 ? '+' : ''}${a.influence.toFixed(3)}</b></div>`;
+      }).join('') +
+      `<div class="muted" style="margin-top:6px">traced in ${p.attribution_ms} ms</div>`;
+  }catch(e){
+    $('detail').innerHTML += `<div class="muted">${e.message}</div>`;
+  }
+}
+
+$('btn-step').onclick = async () => {
+  await post('/sim/step', {cycles: 5}); await refresh();
+};
+$('btn-play').onclick = () => {
+  playing = !playing;
+  $('btn-play').textContent = playing ? '❚❚ Pause' : '▶ Run telemetry';
+  if (playing){
+    timer = setInterval(async () => {
+      await post('/sim/step', {cycles: 3}); await refresh();
+    }, 700);
+    log('telemetry streaming…');
+  } else clearInterval(timer);
+};
+$('btn-reset').onclick = async () => {
+  await post('/sim/reset'); await refresh(); log('fleet reset');
+};
+
+$('btn-dry').onclick = async () => {
+  const owner = $('owner-sel').value;
+  const r = await post('/erasure-request', {owner, dry_run: true});
+  const s = r.scope;
+  log(`scope for <b>${owner}</b> · group ${s.unlearning_group} · ` +
+      `${s.sensitivity} · ${s.assets} assets · ` +
+      `${s.readings.toLocaleString()} readings · resolved in ` +
+      `<b>${s.resolve_ms} ms</b> · separability ${s.separability} ` +
+      (s.feasible ? '<span class="ok">feasible</span>'
+                  : '<span class="no">NOT feasible</span>'));
+};
+
+$('btn-erase').onclick = async () => {
+  const owner = $('owner-sel').value;
+  const btn = $('btn-erase');
+  btn.disabled = true; btn.textContent = 'working…';
+  log(`erasure requested for <b>${owner}</b> · unlearning, verifying, ` +
+      `attacking…`);
+  try{
+    const r = await post('/erasure-request', {owner});
+    if (!r.executed){
+      log(`<span class="no">refused</span> · ${r.refused}`, 'no');
+    } else {
+      const v = r.verification;
+      log(`F=${v.F} U=${v.U} trust=${v.trust} · ` +
+          `relearn recovered ${v.relearn_recovered}`);
+      if (r.accepted){
+        log(`<span class="ok">GATE ACCEPTED</span> · ${r.note}`, 'ok');
+      } else {
+        log(`<span class="no">GATE REJECTED</span> · ` +
+            r.reasons.join('; ') + ` · ${r.note}`, 'no');
+      }
+    }
+    await refresh();
+  }catch(e){ log(`<span class="no">error</span> ${e.message}`, 'no'); }
+  btn.disabled = false; btn.textContent = 'Forget owner';
+};
+
+
+/* ================= engine view ================= */
+const ENG = {
+  colour(dev){                       // deviation 0..1 -> cool to hot
+    const stops=[[0,'#2BB3A3'],[.35,'#3E9BD8'],[.6,'#E8A33D'],[1,'#D9534F']];
+    for(let i=1;i<stops.length;i++){
+      if(dev<=stops[i][0]){
+        const [a,ca]=stops[i-1],[b,cb]=stops[i];
+        const t=(dev-a)/(b-a||1);
+        const p=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),
+                    parseInt(h.slice(5,7),16)];
+        const [r1,g1,b1]=p(ca),[r2,g2,b2]=p(cb);
+        return `rgb(${Math.round(r1+(r2-r1)*t)},${Math.round(g1+(g2-g1)*t)},`+
+               `${Math.round(b1+(b2-b1)*t)})`;
+      }
+    }
+    return '#D9534F';
+  },
+
+  view: null,
+  data: null,
+
+  ensure(){
+    if(this.view) return this.view;
+    this.view = new Engine3D(document.getElementById('e3d'));
+    this.view.onSelect = (stage, sensors) => this.onStage(stage, sensors);
+    return this.view;
+  },
+
+  chips(sel){
+    const have = new Set((this.data?.sensors||[]).map(s=>stageForX(s.x)));
+    document.getElementById('e-chips').innerHTML = STAGES.map(st =>
+      `<span class="chip${sel===st.id?' on':''}" data-stage="${st.id}"
+        ${have.has(st.id)?'':'style="opacity:.4"'}>${st.label}</span>`
+    ).join('');
+    document.querySelectorAll('#e-chips .chip').forEach(c => {
+      c.onclick = () => {
+        const id = c.dataset.stage;
+        this.view.select(this.view.selected === id ? null : id);
+      };
+    });
+  },
+
+  onStage(stage, sensors){
+    this.chips(stage);
+    const lab = document.getElementById('e-slabel');
+    const list = document.getElementById('e-slist');
+    if(!stage){
+      lab.textContent = 'sensor stations';
+      list.innerHTML = '<div class="muted" style="padding:6px 0">' +
+        'Click a component to see its sensors.</div>';
+      return;
+    }
+    const st = STAGES.find(v=>v.id===stage);
+    lab.textContent = `${st.label} \u00b7 ${sensors.length} sensors`;
+    list.innerHTML = sensors.length
+      ? sensors.slice().sort((a,b)=>Math.abs(b.influence)-Math.abs(a.influence))
+          .map(s=>`<div class="srow">
+            <i class="dot" style="background:${this.colour(s.deviation)}"></i>
+            <em>${s.label}</em><span>${s.desc}</span>
+            <b>${s.value>=0?'+':''}${s.value}</b></div>`).join('')
+      : '<div class="muted" style="padding:6px 0">No sensors on this stage.</div>';
+  },
+
+  spark(hist){
+    if(!hist || hist.length<2){document.getElementById('e-spark').innerHTML='';return;}
+    const mx=Math.max(...hist), mn=Math.min(...hist);
+    const pts=hist.map((v,i)=>{
+      const x=(i/(hist.length-1))*220;
+      const y=44-((v-mn)/((mx-mn)||1))*40-2;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+    document.getElementById('e-spark').innerHTML =
+      `<polyline points="${pts}" fill="none" stroke="#3E9BD8"
+        stroke-width="2"/>`;
+  },
+
+  async open(id){
+    const d = await api(`/twin/${id}/engine`);
+    document.getElementById('engine-wrap').classList.add('on');
+    document.getElementById('e-title').textContent =
+      `Engine ${d.entity_id} · cycle ${d.cycle}`;
+    const col = OWNER_COLOUR[d.owner] || '#888';
+    const ow=document.getElementById('e-owner');
+    ow.textContent=d.owner; ow.style.background=col; ow.style.color='#08192A';
+    document.getElementById('e-group').textContent=d.group;
+    document.getElementById('e-sens').textContent=d.sensitivity;
+    document.getElementById('e-rul').innerHTML = d.rul_predicted!=null
+      ? `${d.rul_predicted} <small>cycles left</small>`
+      : '<small>no model</small>';
+    document.getElementById('e-health').textContent =
+      `${(d.health*100).toFixed(0)}%`;
+    const hb=document.getElementById('e-hbar');
+    hb.style.width=(d.health*100)+'%';
+    hb.style.background=this.colour(1-d.health);
+    this.data = d;
+    this.spark(d.history);
+    const v = this.ensure();
+    v.load(d);
+    this.onStage(null, []);
+  }
+};
+document.getElementById('e-close').onclick = () =>
+  document.getElementById('engine-wrap').classList.remove('on');
+document.getElementById('engine-wrap').onclick = e => {
+  if(e.target.id==='engine-wrap')
+    document.getElementById('engine-wrap').classList.remove('on');
+};
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape')
+    document.getElementById('engine-wrap').classList.remove('on');
+});
+
+/* ---- three-engine comparison ---- */
+let FLEET3 = null;
+$('btn-cmp').onclick = async () => {
+  document.getElementById('cmp-wrap').classList.add('on');
+  if (!FLEET3) {
+    FLEET3 = new EngineFleet3D(document.getElementById('cmp-fleet'), api, 3);
+    try { await FLEET3.init(); log('comparison view: three independent twins'); }
+    catch (e) { log('compare failed: ' + e.message, 'no'); }
+  }
+};
+$('cmp-close').onclick = () =>
+  document.getElementById('cmp-wrap').classList.remove('on');
+document.getElementById('cmp-wrap').onclick = e => {
+  if (e.target.id === 'cmp-wrap')
+    document.getElementById('cmp-wrap').classList.remove('on');
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape')
+    document.getElementById('cmp-wrap').classList.remove('on');
+});
+
+// module scope: expose a small handle for debugging and for the fleet grid
+window.TF = { ENG, refresh, api, post, log, select,
+              get fleet3(){ return FLEET3; } };
+
+boot().catch(e => log('startup failed: ' + e.message, 'no'));
+</script>
+</body>
+</html>

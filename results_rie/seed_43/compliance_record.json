@@ -1,0 +1,58 @@
+{
+  "request_owner": "Supplier B",
+  "unlearning_group": "UG-24",
+  "sensitivity": "SD3",
+  "resolve_ms": 6.646665999141987,
+  "assets_removed": 100,
+  "readings_removed": 24720,
+  "assets_retained": 360,
+  "method": "gradient_difference",
+  "strength": 2.0,
+  "attempts": 3,
+  "verification": {
+    "method": "gradient_difference",
+    "strength": 2.0,
+    "forget_rmse": 29.13,
+    "retain_rmse": 17.67,
+    "F": 1.0,
+    "U": 1.0,
+    "trust": 1.0,
+    "relearn_recovered": 0.98,
+    "mia_auc": 0.496,
+    "seconds": 3.8
+  },
+  "gate": {
+    "forget_score": {
+      "value": 1.0,
+      "requirement": ">= 0.6",
+      "pass": true
+    },
+    "utility_score": {
+      "value": 1.0,
+      "requirement": ">= 0.85",
+      "pass": true
+    },
+    "trust": {
+      "value": 1.0,
+      "requirement": ">= 0.7",
+      "pass": true
+    },
+    "relearn_excess": {
+      "value": 0.733,
+      "requirement": "<= 0.15",
+      "pass": false
+    },
+    "mia_auc": {
+      "value": 0.4964,
+      "requirement": "<= 0.55",
+      "pass": true
+    }
+  },
+  "accepted": false,
+  "unlearn_seconds": 3.763094165999064,
+  "retrain_seconds_avoided": 50.11675629199999,
+  "monitoring_interrupted": false,
+  "separability": 0.5294359513442382,
+  "feasibility_note": "separable (0.529)",
+  "timestamp": 1791287636.124162
+}

@@ -1,0 +1,2532 @@
+{
+  "seed": 46,
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.9.1",
+    "device": "mps",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  },
+  "exp1": {
+    "seconds": 64.94372687500072,
+    "best_epoch": 19,
+    "fleet": {
+      "error": 16.74081802368164,
+      "rmse": 16.74081802368164,
+      "mae": 14.48367977142334,
+      "nasa_score": 4.870049953460693,
+      "nll": 4.474374294281006,
+      "n": 43000
+    },
+    "per_owner": {
+      "Supplier A": {
+        "error": 16.5615177154541,
+        "rmse": 16.5615177154541,
+        "mae": 14.53335952758789,
+        "nasa_score": 3.8058676719665527,
+        "nll": 4.472653388977051,
+        "n": 8890
+      },
+      "Supplier B": {
+        "error": 15.37304401397705,
+        "rmse": 15.37304401397705,
+        "mae": 13.290791511535645,
+        "nasa_score": 3.5942258834838867,
+        "nll": 4.390158176422119,
+        "n": 10933
+      },
+      "Supplier C": {
+        "error": 17.643413543701172,
+        "rmse": 17.643413543701172,
+        "mae": 15.245491981506348,
+        "nasa_score": 5.596884727478027,
+        "nll": 4.52670431137085,
+        "n": 11577
+      },
+      "Plant-owned": {
+        "error": 17.183029174804688,
+        "rmse": 17.183029174804688,
+        "mae": 14.809606552124023,
+        "nasa_score": 6.162685871124268,
+        "nll": 4.502840042114258,
+        "n": 11600
+      }
+    },
+    "n_assets": 460,
+    "n_windows": 43000,
+    "n_objects": 99110,
+    "n_train_windows": 34316,
+    "best_val_rmse": 18.527509689331055
+  },
+  "requests": {
+    "SD3": {
+      "owner": "Supplier B",
+      "unlearning_group": "UG-24",
+      "sensitivity": "SD3",
+      "n_assets": 100,
+      "n_readings": 24720,
+      "n_retained_readings": 74390,
+      "n_retained_assets": 360,
+      "resolve_ms": 6.334416999379755,
+      "n_forget_windows": 10933,
+      "n_retain_windows": 32067,
+      "separability": {
+        "accuracy": 0.8801238086049447,
+        "majority_class": 0.74525,
+        "lift": 0.1348738086049447,
+        "separability": 0.5294359513442382,
+        "feasible": true,
+        "threshold": 0.15
+      },
+      "feasibility": "separable (0.529)",
+      "blocked": false,
+      "diagnostic_only": false,
+      "oracle": {
+        "seconds": 50.21710620799968,
+        "forget_metrics": {
+          "error": 24.68922233581543,
+          "rmse": 24.68922233581543,
+          "mae": 18.936687469482422,
+          "nasa_score": 29.146425247192383,
+          "nll": 5.218796253204346,
+          "n": 10933
+        },
+        "retain_metrics": {
+          "error": 16.759540557861328,
+          "rmse": 16.759540557861328,
+          "mae": 14.452370643615723,
+          "nasa_score": 4.1206955909729,
+          "nll": 4.653314590454102,
+          "n": 32067
+        },
+        "best_epoch": 20,
+        "n_train_assets": 360
+      },
+      "baseline_forget_rmse": 15.37304401397705,
+      "target_gap": 9.316178321838379,
+      "oracle_relearn": {
+        "error_start": 24.68922233581543,
+        "error_end": 21.113197326660156,
+        "error_reference": 15.37304401397705,
+        "recovered": 0.3838510691420095,
+        "steps": 60
+      },
+      "oracle_mia": 0.4815105625,
+      "baseline_mia": 0.5084955625,
+      "n_reference_engines": 100,
+      "n_reference_windows": 6876,
+      "oracle_attack_sensitivity": {
+        "steps": {
+          "20": 0.22902281680477926,
+          "40": 0.46608599017210134,
+          "60": 0.3786860122220708,
+          "100": 0.40227047123159726
+        },
+        "sample_units": {
+          "4": 0.0,
+          "8": 0.4273869629401843,
+          "16": 0.7576504641702839
+        }
+      },
+      "utility_floor": 22.625379753112796,
+      "rows": [
+        {
+          "method": "gradient_ascent",
+          "strength": 0.5,
+          "forget_rmse": 19.48,
+          "retain_rmse": 20.0,
+          "F": 0.441,
+          "U": 0.859,
+          "trust": 0.583,
+          "relearn_recovered": 0.722,
+          "mia_auc": 0.505,
+          "seconds": 1.1,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "forget_score=0.441 fails >= 0.6",
+            "trust=0.583 fails >= 0.7",
+            "relearn_excess=0.338 fails <= 0.15"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 19.5105037689209,
+            "Supplier B": 19.481725692749023,
+            "Supplier C": 20.312162399291992,
+            "Plant-owned": 20.048765182495117
+          },
+          "relearn_excess": 0.338,
+          "relearn_start_rmse": 19.482,
+          "relearn_end_rmse": 16.515,
+          "update_steps": 60,
+          "rolled_back": false,
+          "update_seconds": 1.0570838750008988,
+          "attack_seconds": 0.8108554579994234,
+          "mia_seconds": 0.06055441699936637,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.595639776104766,
+              "40": 0.8302084481804161,
+              "60": 0.6898739980015157,
+              "100": 0.5083944464883196
+            },
+            "sample_units": {
+              "4": 0.0,
+              "8": 0.6609588778777535,
+              "16": 1.5
+            }
+          }
+        },
+        {
+          "method": "gradient_ascent",
+          "strength": 1.0,
+          "forget_rmse": 22.04,
+          "retain_rmse": 21.89,
+          "F": 0.715,
+          "U": 0.785,
+          "trust": 0.748,
+          "relearn_recovered": 0.809,
+          "mia_auc": 0.502,
+          "seconds": 1.6,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "utility_score=0.785 fails >= 0.85",
+            "relearn_excess=0.425 fails <= 0.15"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 21.62140464782715,
+            "Supplier B": 22.03624725341797,
+            "Supplier C": 22.055923461914062,
+            "Plant-owned": 21.92681312561035
+          },
+          "relearn_excess": 0.425,
+          "relearn_start_rmse": 22.036,
+          "relearn_end_rmse": 16.648,
+          "update_steps": 108,
+          "rolled_back": true,
+          "update_seconds": 1.567554540999481,
+          "attack_seconds": 0.7902278340006887,
+          "mia_seconds": 0.05853433300035249,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.7484407549870292,
+              "40": 0.9199115484390374,
+              "60": 0.7547259683334824,
+              "100": 0.6955169514267824
+            },
+            "sample_units": {
+              "4": 0.2326685392253332,
+              "8": 0.8146523302620986,
+              "16": 1.302588210036676
+            }
+          }
+        },
+        {
+          "method": "gradient_ascent",
+          "strength": 2.0,
+          "forget_rmse": 21.94,
+          "retain_rmse": 21.87,
+          "F": 0.705,
+          "U": 0.785,
+          "trust": 0.743,
+          "relearn_recovered": 0.82,
+          "mia_auc": 0.503,
+          "seconds": 1.5,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "utility_score=0.785 fails >= 0.85",
+            "relearn_excess=0.436 fails <= 0.15"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 21.590858459472656,
+            "Supplier B": 21.937271118164062,
+            "Supplier C": 22.050363540649414,
+            "Plant-owned": 21.91480255126953
+          },
+          "relearn_excess": 0.436,
+          "relearn_start_rmse": 21.937,
+          "relearn_end_rmse": 16.553,
+          "update_steps": 120,
+          "rolled_back": true,
+          "update_seconds": 1.468646291999903,
+          "attack_seconds": 0.8155593749997934,
+          "mia_seconds": 0.06282720799936214,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.7476951852009511,
+              "40": 0.8756135869771299,
+              "60": 0.8742368799133994,
+              "100": 0.7161506363928648
+            },
+            "sample_units": {
+              "4": 0.2774233262352626,
+              "8": 0.7885715879682543,
+              "16": 1.251561398795977
+            }
+          }
+        },
+        {
+          "method": "gradient_difference",
+          "strength": 0.5,
+          "forget_rmse": 17.3,
+          "retain_rmse": 16.86,
+          "F": 0.207,
+          "U": 1.0,
+          "trust": 0.343,
+          "relearn_recovered": 0.328,
+          "mia_auc": 0.516,
+          "seconds": 1.2,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "forget_score=0.207 fails >= 0.6",
+            "trust=0.343 fails >= 0.7"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 16.62218475341797,
+            "Supplier B": 17.30328369140625,
+            "Supplier C": 17.1202335357666,
+            "Plant-owned": 16.773555755615234
+          },
+          "relearn_excess": -0.056,
+          "relearn_start_rmse": 17.303,
+          "relearn_end_rmse": 16.67,
+          "update_steps": 60,
+          "rolled_back": false,
+          "update_seconds": 1.2083005410004262,
+          "attack_seconds": 0.7958704169996054,
+          "mia_seconds": 0.07443245899958129,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.2941122122842703,
+              "40": 0.6262550006101769,
+              "60": 0.46781847655364145,
+              "100": 0.0
+            },
+            "sample_units": {
+              "4": 0.0,
+              "8": 0.3933610770339767,
+              "16": 1.5
+            }
+          }
+        },
+        {
+          "method": "gradient_difference",
+          "strength": 1.0,
+          "forget_rmse": 19.9,
+          "retain_rmse": 16.79,
+          "F": 0.486,
+          "U": 1.0,
+          "trust": 0.654,
+          "relearn_recovered": 0.757,
+          "mia_auc": 0.517,
+          "seconds": 2.2,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "forget_score=0.486 fails >= 0.6",
+            "trust=0.654 fails >= 0.7",
+            "relearn_excess=0.373 fails <= 0.15"
+          ],
+          "gate_by_tier": {
+            "SD1": true,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 16.804189682006836,
+            "Supplier B": 19.896310806274414,
+            "Supplier C": 16.92030906677246,
+            "Plant-owned": 16.64676284790039
+          },
+          "relearn_excess": 0.373,
+          "relearn_start_rmse": 19.896,
+          "relearn_end_rmse": 16.474,
+          "update_steps": 120,
+          "rolled_back": false,
+          "update_seconds": 2.166572832999009,
+          "attack_seconds": 0.7398643340002309,
+          "mia_seconds": 0.07352454099964234,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.6478243993397412,
+              "40": 0.770436111068358,
+              "60": 0.7327729412823855,
+              "100": 0.6245154690428335
+            },
+            "sample_units": {
+              "4": 0.0,
+              "8": 0.6819298969489492,
+              "16": 1.4218382121484996
+            }
+          }
+        },
+        {
+          "method": "gradient_difference",
+          "strength": 2.0,
+          "forget_rmse": 28.03,
+          "retain_rmse": 18.46,
+          "F": 1.0,
+          "U": 0.931,
+          "trust": 0.964,
+          "relearn_recovered": 0.924,
+          "mia_auc": 0.509,
+          "seconds": 3.9,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "relearn_excess=0.540 fails <= 0.15"
+          ],
+          "gate_by_tier": {
+            "SD1": true,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 18.922576904296875,
+            "Supplier B": 28.03413200378418,
+            "Supplier C": 18.35923957824707,
+            "Plant-owned": 18.206926345825195
+          },
+          "relearn_excess": 0.54,
+          "relearn_start_rmse": 28.034,
+          "relearn_end_rmse": 16.34,
+          "update_steps": 240,
+          "rolled_back": false,
+          "update_seconds": 3.92264058299952,
+          "attack_seconds": 0.7646102500002598,
+          "mia_seconds": 0.06504379199941468,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.9702979328362149,
+              "40": 0.9038065584407122,
+              "60": 0.929994946563049,
+              "100": 0.8802085369414978
+            },
+            "sample_units": {
+              "4": 0.49855661819088165,
+              "8": 0.9108881492647735,
+              "16": 1.1156790394899472
+            }
+          }
+        },
+        {
+          "method": "npo",
+          "strength": 0.5,
+          "forget_rmse": 17.3,
+          "retain_rmse": 16.86,
+          "F": 0.206,
+          "U": 1.0,
+          "trust": 0.342,
+          "relearn_recovered": 0.566,
+          "mia_auc": 0.517,
+          "seconds": 1.3,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "forget_score=0.206 fails >= 0.6",
+            "trust=0.342 fails >= 0.7",
+            "relearn_excess=0.182 fails <= 0.15"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 16.725004196166992,
+            "Supplier B": 17.29621696472168,
+            "Supplier C": 17.062959671020508,
+            "Plant-owned": 16.76042938232422
+          },
+          "relearn_excess": 0.182,
+          "relearn_start_rmse": 17.296,
+          "relearn_end_rmse": 16.207,
+          "update_steps": 60,
+          "rolled_back": false,
+          "update_seconds": 1.344169875001171,
+          "attack_seconds": 0.8130981250014884,
+          "mia_seconds": 0.07438220899894077,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.5981216834532302,
+              "40": 0.6724549772809882,
+              "60": 0.0,
+              "100": 0.0
+            },
+            "sample_units": {
+              "4": 0.0,
+              "8": 0.430166126729588,
+              "16": 1.5
+            }
+          }
+        },
+        {
+          "method": "npo",
+          "strength": 1.0,
+          "forget_rmse": 19.56,
+          "retain_rmse": 16.51,
+          "F": 0.45,
+          "U": 1.0,
+          "trust": 0.62,
+          "relearn_recovered": 0.855,
+          "mia_auc": 0.52,
+          "seconds": 2.3,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "forget_score=0.450 fails >= 0.6",
+            "trust=0.620 fails >= 0.7",
+            "relearn_excess=0.472 fails <= 0.15"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 16.535823822021484,
+            "Supplier B": 19.563234329223633,
+            "Supplier C": 16.627399444580078,
+            "Plant-owned": 16.36471939086914
+          },
+          "relearn_excess": 0.472,
+          "relearn_start_rmse": 19.563,
+          "relearn_end_rmse": 15.979,
+          "update_steps": 120,
+          "rolled_back": false,
+          "update_seconds": 2.309291833998941,
+          "attack_seconds": 0.8070437909991597,
+          "mia_seconds": 0.05923524999889196,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.5802205095302787,
+              "40": 0.9012102009839924,
+              "60": 0.7871629887387331,
+              "100": 0.5429255714901201
+            },
+            "sample_units": {
+              "4": 0.0,
+              "8": 0.7207465724476203,
+              "16": 1.4225821186676568
+            }
+          }
+        },
+        {
+          "method": "npo",
+          "strength": 2.0,
+          "forget_rmse": 28.2,
+          "retain_rmse": 17.24,
+          "F": 1.0,
+          "U": 0.997,
+          "trust": 0.998,
+          "relearn_recovered": 0.866,
+          "mia_auc": 0.512,
+          "seconds": 4.2,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "relearn_excess=0.482 fails <= 0.15"
+          ],
+          "gate_by_tier": {
+            "SD1": true,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 17.48065757751465,
+            "Supplier B": 28.201200485229492,
+            "Supplier C": 17.270593643188477,
+            "Plant-owned": 17.010488510131836
+          },
+          "relearn_excess": 0.482,
+          "relearn_start_rmse": 28.201,
+          "relearn_end_rmse": 17.092,
+          "update_steps": 240,
+          "rolled_back": false,
+          "update_seconds": 4.225543665999794,
+          "attack_seconds": 0.7659392499990645,
+          "mia_seconds": 0.0643298329996469,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.924321275487412,
+              "40": 0.8989751694576367,
+              "60": 0.9477628811556239,
+              "100": 0.8504967216172538
+            },
+            "sample_units": {
+              "4": 0.5979667239523445,
+              "8": 0.8890830378661626,
+              "16": 1.1298883668987458
+            }
+          }
+        }
+      ],
+      "chosen": {
+        "method": "npo",
+        "strength": 2.0,
+        "accepted": false,
+        "gate_passes": false,
+        "reasons": [
+          "relearn_excess=0.482 fails <= 0.15"
+        ],
+        "update_seconds": 4.225543665999794
+      },
+      "per_owner_impact": {
+        "Supplier A": {
+          "before": 16.5615177154541,
+          "after": 17.48065757751465,
+          "delta": 0.9191398620605469
+        },
+        "Supplier B": {
+          "before": 15.37304401397705,
+          "after": 28.201200485229492,
+          "delta": 12.828156471252441
+        },
+        "Supplier C": {
+          "before": 17.643413543701172,
+          "after": 17.270593643188477,
+          "delta": -0.3728199005126953
+        },
+        "Plant-owned": {
+          "before": 17.183029174804688,
+          "after": 17.010488510131836,
+          "delta": -0.17254066467285156
+        }
+      },
+      "cost_seconds": {
+        "scope_resolution": 0.006334416999379755,
+        "chosen_update": 4.225543665999794,
+        "all_candidate_updates": 19.269804039999144,
+        "all_attacks_incl_oracle": 8.592934625999987,
+        "all_membership_tests_incl_oracle": 0.6529145009953936,
+        "oracle_training": 50.21710620799968,
+        "verification_total": 78.7327593749942,
+        "served_model_downtime": 0.0
+      },
+      "speedup_update_vs_oracle": 11.884176375235244
+    },
+    "SD1": {
+      "owner": "Supplier A",
+      "unlearning_group": "UG-11",
+      "sensitivity": "SD1",
+      "n_assets": 100,
+      "n_readings": 20631,
+      "n_retained_readings": 78479,
+      "n_retained_assets": 360,
+      "resolve_ms": 6.2319999997271225,
+      "n_forget_windows": 8890,
+      "n_retain_windows": 34110,
+      "separability": {
+        "accuracy": 0.8886242464253109,
+        "majority_class": 0.7907500000000001,
+        "lift": 0.09787424642531084,
+        "separability": 0.4677383341711392,
+        "feasible": true,
+        "threshold": 0.15
+      },
+      "feasibility": "separable (0.468)",
+      "blocked": false,
+      "diagnostic_only": false,
+      "oracle": {
+        "seconds": 45.6847754169994,
+        "forget_metrics": {
+          "error": 19.60088539123535,
+          "rmse": 19.60088539123535,
+          "mae": 17.484479904174805,
+          "nasa_score": 6.568150043487549,
+          "nll": 4.667684078216553,
+          "n": 8890
+        },
+        "retain_metrics": {
+          "error": 19.274763107299805,
+          "rmse": 19.274763107299805,
+          "mae": 17.162324905395508,
+          "nasa_score": 6.605400562286377,
+          "nll": 4.650674343109131,
+          "n": 34110
+        },
+        "best_epoch": 13,
+        "n_train_assets": 360
+      },
+      "baseline_forget_rmse": 16.5615177154541,
+      "target_gap": 3.03936767578125,
+      "oracle_relearn": {
+        "error_start": 19.60088539123535,
+        "error_end": 19.26262092590332,
+        "error_reference": 16.5615177154541,
+        "recovered": 0.11129435508163142,
+        "steps": 60
+      },
+      "oracle_mia": 0.5208909374999999,
+      "baseline_mia": 0.5188303125,
+      "n_reference_engines": 100,
+      "n_reference_windows": 5125,
+      "oracle_attack_sensitivity": {
+        "steps": {
+          "20": 0.4308247735807378,
+          "40": 0.06991196758840894,
+          "60": 0.13937398337249232,
+          "100": 0.0
+        },
+        "sample_units": {
+          "4": 0.0,
+          "8": 0.0,
+          "16": 1.098818076390144
+        }
+      },
+      "utility_floor": 26.02093019485474,
+      "rows": [
+        {
+          "method": "gradient_ascent",
+          "strength": 0.5,
+          "forget_rmse": 19.98,
+          "retain_rmse": 19.45,
+          "F": 1.0,
+          "U": 0.863,
+          "trust": 0.927,
+          "relearn_recovered": 0.411,
+          "mia_auc": 0.521,
+          "seconds": 1.1,
+          "accepted": true,
+          "gate_passes": true,
+          "reject_reasons": [],
+          "gate_by_tier": {
+            "SD1": true,
+            "SD2": true,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 19.981130599975586,
+            "Supplier B": 18.12599754333496,
+            "Supplier C": 20.139549255371094,
+            "Plant-owned": 19.942697525024414
+          },
+          "relearn_excess": 0.3,
+          "relearn_start_rmse": 19.981,
+          "relearn_end_rmse": 18.575,
+          "update_steps": 60,
+          "rolled_back": false,
+          "update_seconds": 1.059572375001153,
+          "attack_seconds": 0.8100937920007709,
+          "mia_seconds": 0.06829545800064807,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.3673021124883008,
+              "40": 0.5518389033846443,
+              "60": 0.5026203913073064,
+              "100": 0.12516579636357958
+            },
+            "sample_units": {
+              "4": 1.376205753705528,
+              "8": 0.3457577883852745,
+              "16": 1.5
+            }
+          }
+        },
+        {
+          "method": "gradient_ascent",
+          "strength": 1.0,
+          "forget_rmse": 24.57,
+          "retain_rmse": 22.78,
+          "F": 1.0,
+          "U": 0.737,
+          "trust": 0.848,
+          "relearn_recovered": 0.704,
+          "mia_auc": 0.529,
+          "seconds": 1.7,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "utility_score=0.737 fails >= 0.85"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 24.565370559692383,
+            "Supplier B": 21.623733520507812,
+            "Supplier C": 23.276945114135742,
+            "Plant-owned": 23.34040641784668
+          },
+          "relearn_excess": 0.593,
+          "relearn_start_rmse": 24.565,
+          "relearn_end_rmse": 18.927,
+          "update_steps": 120,
+          "rolled_back": false,
+          "update_seconds": 1.7417595000006258,
+          "attack_seconds": 0.7755033329995058,
+          "mia_seconds": 0.059445041999424575,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.6405160802645363,
+              "40": 0.8092337483950238,
+              "60": 0.736644739538701,
+              "100": 0.6198334542327999
+            },
+            "sample_units": {
+              "4": 1.0909669987350834,
+              "8": 0.7370777375626858,
+              "16": 1.3175624665778904
+            }
+          }
+        },
+        {
+          "method": "gradient_ascent",
+          "strength": 2.0,
+          "forget_rmse": 26.49,
+          "retain_rmse": 24.1,
+          "F": 1.0,
+          "U": 0.696,
+          "trust": 0.821,
+          "relearn_recovered": 0.763,
+          "mia_auc": 0.529,
+          "seconds": 2.1,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "utility_score=0.696 fails >= 0.85"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 26.493640899658203,
+            "Supplier B": 23.04763412475586,
+            "Supplier C": 24.50695037841797,
+            "Plant-owned": 24.663850784301758
+          },
+          "relearn_excess": 0.652,
+          "relearn_start_rmse": 26.494,
+          "relearn_end_rmse": 18.912,
+          "update_steps": 168,
+          "rolled_back": true,
+          "update_seconds": 2.0583282919997146,
+          "attack_seconds": 0.7907642910013237,
+          "mia_seconds": 0.06682887499846402,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.7128285272213413,
+              "40": 0.8778050322883694,
+              "60": 0.7441995293907986,
+              "100": 0.7150129635493913
+            },
+            "sample_units": {
+              "4": 1.1081725188115974,
+              "8": 0.7805992480161957,
+              "16": 1.2477150796008598
+            }
+          }
+        },
+        {
+          "method": "gradient_difference",
+          "strength": 0.5,
+          "forget_rmse": 18.6,
+          "retain_rmse": 17.09,
+          "F": 0.672,
+          "U": 0.982,
+          "trust": 0.798,
+          "relearn_recovered": 0.0,
+          "mia_auc": 0.516,
+          "seconds": 1.2,
+          "accepted": true,
+          "gate_passes": true,
+          "reject_reasons": [],
+          "gate_by_tier": {
+            "SD1": true,
+            "SD2": true,
+            "SD3": true
+          },
+          "per_owner_rmse": {
+            "Supplier A": 18.603796005249023,
+            "Supplier B": 15.74636173248291,
+            "Supplier C": 17.77826499938965,
+            "Plant-owned": 17.605783462524414
+          },
+          "relearn_excess": -0.111,
+          "relearn_start_rmse": 18.604,
+          "relearn_end_rmse": 18.643,
+          "update_steps": 60,
+          "rolled_back": false,
+          "update_seconds": 1.245015083999533,
+          "attack_seconds": 0.7957522919987241,
+          "mia_seconds": 0.07075579199954518,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.05263826393286151,
+              "40": 0.4048192748579957,
+              "60": 0.015333292240334273,
+              "100": 0.0
+            },
+            "sample_units": {
+              "4": 1.4316525362785806,
+              "8": 0.0,
+              "16": 1.5
+            }
+          }
+        },
+        {
+          "method": "gradient_difference",
+          "strength": 1.0,
+          "forget_rmse": 23.33,
+          "retain_rmse": 18.65,
+          "F": 1.0,
+          "U": 0.9,
+          "trust": 0.947,
+          "relearn_recovered": 0.766,
+          "mia_auc": 0.513,
+          "seconds": 2.1,
+          "accepted": true,
+          "gate_passes": true,
+          "reject_reasons": [],
+          "gate_by_tier": {
+            "SD1": true,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 23.32545280456543,
+            "Supplier B": 18.04316520690918,
+            "Supplier C": 18.7004337310791,
+            "Plant-owned": 19.164398193359375
+          },
+          "relearn_excess": 0.654,
+          "relearn_start_rmse": 23.325,
+          "relearn_end_rmse": 18.146,
+          "update_steps": 120,
+          "rolled_back": false,
+          "update_seconds": 2.145009416999528,
+          "attack_seconds": 0.7515080419998412,
+          "mia_seconds": 0.06051549999938288,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.6868520267888615,
+              "40": 0.7628280578075431,
+              "60": 0.7218162848078956,
+              "100": 0.6006147338738104
+            },
+            "sample_units": {
+              "4": 1.1018079661614382,
+              "8": 0.6771612266478675,
+              "16": 1.4041546704265069
+            }
+          }
+        },
+        {
+          "method": "gradient_difference",
+          "strength": 2.0,
+          "forget_rmse": 37.35,
+          "retain_rmse": 24.97,
+          "F": 1.0,
+          "U": 0.672,
+          "trust": 0.804,
+          "relearn_recovered": 0.906,
+          "mia_auc": 0.495,
+          "seconds": 3.9,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "utility_score=0.672 fails >= 0.85",
+            "relearn_excess=0.795 fails <= 0.7"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 37.34595489501953,
+            "Supplier B": 26.290616989135742,
+            "Supplier C": 23.383115768432617,
+            "Plant-owned": 25.236011505126953
+          },
+          "relearn_excess": 0.795,
+          "relearn_start_rmse": 37.346,
+          "relearn_end_rmse": 18.513,
+          "update_steps": 240,
+          "rolled_back": true,
+          "update_seconds": 3.9327686659999017,
+          "attack_seconds": 0.7913114160000987,
+          "mia_seconds": 0.05869154100037122,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.9026083343251937,
+              "40": 0.9221041034021101,
+              "60": 0.8854305360790475,
+              "100": 0.838672662305907
+            },
+            "sample_units": {
+              "4": 1.0030511980740442,
+              "8": 0.8931262102493789,
+              "16": 1.117305622054301
+            }
+          }
+        },
+        {
+          "method": "npo",
+          "strength": 0.5,
+          "forget_rmse": 18.55,
+          "retain_rmse": 17.02,
+          "F": 0.653,
+          "U": 0.986,
+          "trust": 0.786,
+          "relearn_recovered": 0.0,
+          "mia_auc": 0.518,
+          "seconds": 1.3,
+          "accepted": true,
+          "gate_passes": true,
+          "reject_reasons": [],
+          "gate_by_tier": {
+            "SD1": true,
+            "SD2": true,
+            "SD3": true
+          },
+          "per_owner_rmse": {
+            "Supplier A": 18.54553985595703,
+            "Supplier B": 15.72420883178711,
+            "Supplier C": 17.668373107910156,
+            "Plant-owned": 17.52186393737793
+          },
+          "relearn_excess": -0.111,
+          "relearn_start_rmse": 18.546,
+          "relearn_end_rmse": 18.563,
+          "update_steps": 60,
+          "rolled_back": false,
+          "update_seconds": 1.347450833000039,
+          "attack_seconds": 0.7690550420011277,
+          "mia_seconds": 0.05917516599947703,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.0956884211578746,
+              "40": 0.1158028415716608,
+              "60": 0.1261374025547035,
+              "100": 0.0
+            },
+            "sample_units": {
+              "4": 1.5,
+              "8": 0.01061719920899751,
+              "16": 1.5
+            }
+          }
+        },
+        {
+          "method": "npo",
+          "strength": 1.0,
+          "forget_rmse": 21.7,
+          "retain_rmse": 17.7,
+          "F": 1.0,
+          "U": 0.948,
+          "trust": 0.974,
+          "relearn_recovered": 0.546,
+          "mia_auc": 0.514,
+          "seconds": 2.3,
+          "accepted": true,
+          "gate_passes": true,
+          "reject_reasons": [],
+          "gate_by_tier": {
+            "SD1": true,
+            "SD2": true,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 21.704505920410156,
+            "Supplier B": 17.020376205444336,
+            "Supplier C": 17.884708404541016,
+            "Plant-owned": 18.135719299316406
+          },
+          "relearn_excess": 0.435,
+          "relearn_start_rmse": 21.705,
+          "relearn_end_rmse": 18.897,
+          "update_steps": 120,
+          "rolled_back": false,
+          "update_seconds": 2.2825706669991632,
+          "attack_seconds": 0.8058981659996789,
+          "mia_seconds": 0.06626366700038488,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.671898196377624,
+              "40": 0.6920357349613764,
+              "60": 0.6044540011949234,
+              "100": 0.4711896238216263
+            },
+            "sample_units": {
+              "4": 1.215458385918743,
+              "8": 0.5511716146709306,
+              "16": 1.4509882966480951
+            }
+          }
+        },
+        {
+          "method": "npo",
+          "strength": 2.0,
+          "forget_rmse": 37.1,
+          "retain_rmse": 22.35,
+          "F": 1.0,
+          "U": 0.751,
+          "trust": 0.858,
+          "relearn_recovered": 0.867,
+          "mia_auc": 0.505,
+          "seconds": 4.3,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "utility_score=0.751 fails >= 0.85",
+            "relearn_excess=0.755 fails <= 0.7"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 37.10427474975586,
+            "Supplier B": 26.167285919189453,
+            "Supplier C": 19.70676040649414,
+            "Plant-owned": 20.880107879638672
+          },
+          "relearn_excess": 0.755,
+          "relearn_start_rmse": 37.104,
+          "relearn_end_rmse": 19.299,
+          "update_steps": 240,
+          "rolled_back": false,
+          "update_seconds": 4.308589250000296,
+          "attack_seconds": 0.7950250840003719,
+          "mia_seconds": 0.06505841599937412,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 0.9141406277491636,
+              "40": 0.8968590629750033,
+              "60": 0.9000443905060954,
+              "100": 0.8709304021672148
+            },
+            "sample_units": {
+              "4": 1.030909988662362,
+              "8": 0.8877026042213598,
+              "16": 1.1292883935399882
+            }
+          }
+        }
+      ],
+      "chosen": {
+        "method": "npo",
+        "strength": 1.0,
+        "accepted": true,
+        "gate_passes": true,
+        "reasons": [],
+        "update_seconds": 2.2825706669991632
+      },
+      "per_owner_impact": {
+        "Supplier A": {
+          "before": 16.5615177154541,
+          "after": 21.704505920410156,
+          "delta": 5.142988204956055
+        },
+        "Supplier B": {
+          "before": 15.37304401397705,
+          "after": 17.020376205444336,
+          "delta": 1.6473321914672852
+        },
+        "Supplier C": {
+          "before": 17.643413543701172,
+          "after": 17.884708404541016,
+          "delta": 0.24129486083984375
+        },
+        "Plant-owned": {
+          "before": 17.183029174804688,
+          "after": 18.135719299316406,
+          "delta": 0.9526901245117188
+        }
+      },
+      "cost_seconds": {
+        "scope_resolution": 0.0062319999997271225,
+        "chosen_update": 2.2825706669991632,
+        "all_candidate_updates": 20.121064083999954,
+        "all_attacks_incl_oracle": 7.8954422080005315,
+        "all_membership_tests_incl_oracle": 0.6540049159975752,
+        "oracle_training": 45.6847754169994,
+        "verification_total": 74.35528662499746,
+        "served_model_downtime": 0.0
+      },
+      "speedup_update_vs_oracle": 20.014616010578983
+    },
+    "SD1_entangled": {
+      "owner": "Plant-owned",
+      "unlearning_group": "UG-40",
+      "sensitivity": "SD1",
+      "n_assets": 130,
+      "n_readings": 26901,
+      "n_retained_readings": 72209,
+      "n_retained_assets": 330,
+      "resolve_ms": 5.453000001580222,
+      "n_forget_windows": 11600,
+      "n_retain_windows": 31400,
+      "separability": {
+        "accuracy": 0.7352502730106973,
+        "majority_class": 0.7306250000000001,
+        "lift": 0.004625273010697262,
+        "separability": 0.017170387046671974,
+        "feasible": false,
+        "threshold": 0.15
+      },
+      "feasibility": "refused before unlearning: separability 0.017 < 0.15, so the owner's influence cannot be removed without degrading owners with the same physics; route to retraining",
+      "blocked": true,
+      "diagnostic_only": true,
+      "oracle": {
+        "seconds": 44.050524166001196,
+        "forget_metrics": {
+          "error": 21.124570846557617,
+          "rmse": 21.124570846557617,
+          "mae": 18.172767639160156,
+          "nasa_score": 10.139106750488281,
+          "nll": 4.891116619110107,
+          "n": 11600
+        },
+        "retain_metrics": {
+          "error": 18.692258834838867,
+          "rmse": 18.692258834838867,
+          "mae": 16.064950942993164,
+          "nasa_score": 6.971846103668213,
+          "nll": 4.777720928192139,
+          "n": 31400
+        },
+        "best_epoch": 16,
+        "n_train_assets": 330
+      },
+      "baseline_forget_rmse": 17.183029174804688,
+      "target_gap": 3.9415416717529297,
+      "oracle_relearn": {
+        "error_start": 21.124570846557617,
+        "error_end": 18.614721298217773,
+        "error_reference": 17.183029174804688,
+        "recovered": 0.6367684924725491,
+        "steps": 60
+      },
+      "oracle_mia": 0.4842069375,
+      "baseline_mia": 0.516920125,
+      "n_reference_engines": 253,
+      "n_reference_windows": 13316,
+      "oracle_attack_sensitivity": {
+        "steps": {
+          "20": 0.8162901287827794,
+          "40": 0.7128545179948929,
+          "60": 0.5160065095477723,
+          "100": 0.4924798076750917
+        },
+        "sample_units": {
+          "4": 0.0,
+          "8": 0.44788756657986944,
+          "16": 0.5031287155160191
+        }
+      },
+      "utility_floor": 25.234549427032473,
+      "rows": [
+        {
+          "method": "npo",
+          "strength": 0.5,
+          "forget_rmse": 17.65,
+          "retain_rmse": 16.38,
+          "F": 0.119,
+          "U": 1.0,
+          "trust": 0.213,
+          "relearn_recovered": 1.5,
+          "mia_auc": 0.511,
+          "seconds": 1.3,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "forget_score=0.119 fails >= 0.45",
+            "trust=0.213 fails >= 0.55",
+            "relearn_excess=0.863 fails <= 0.7"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 16.19688606262207,
+            "Supplier B": 14.479076385498047,
+            "Supplier C": 18.11571502685547,
+            "Plant-owned": 17.651710510253906
+          },
+          "relearn_excess": 0.863,
+          "relearn_start_rmse": 17.652,
+          "relearn_end_rmse": 15.763,
+          "update_steps": 60,
+          "rolled_back": false,
+          "update_seconds": 1.3379920000006678,
+          "attack_seconds": 0.8313632089993916,
+          "mia_seconds": 0.07358566699986113,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 1.5,
+              "40": 1.5,
+              "60": 1.5,
+              "100": 1.5
+            },
+            "sample_units": {
+              "4": 1.5,
+              "8": 1.5,
+              "16": 1.5
+            }
+          }
+        },
+        {
+          "method": "npo",
+          "strength": 1.0,
+          "forget_rmse": 18.46,
+          "retain_rmse": 16.53,
+          "F": 0.324,
+          "U": 1.0,
+          "trust": 0.49,
+          "relearn_recovered": 1.5,
+          "mia_auc": 0.506,
+          "seconds": 2.4,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "forget_score=0.324 fails >= 0.45",
+            "trust=0.490 fails >= 0.55",
+            "relearn_excess=0.863 fails <= 0.7"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 16.0424861907959,
+            "Supplier B": 14.022546768188477,
+            "Supplier C": 18.905820846557617,
+            "Plant-owned": 18.46110725402832
+          },
+          "relearn_excess": 0.863,
+          "relearn_start_rmse": 18.461,
+          "relearn_end_rmse": 15.942,
+          "update_steps": 120,
+          "rolled_back": false,
+          "update_seconds": 2.3982867089998763,
+          "attack_seconds": 0.8168200830004935,
+          "mia_seconds": 0.06957924999915122,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 1.5,
+              "40": 1.5,
+              "60": 1.5,
+              "100": 1.5
+            },
+            "sample_units": {
+              "4": 1.5,
+              "8": 1.5,
+              "16": 1.0350644175853367
+            }
+          }
+        },
+        {
+          "method": "npo",
+          "strength": 2.0,
+          "forget_rmse": 20.39,
+          "retain_rmse": 17.2,
+          "F": 0.815,
+          "U": 0.963,
+          "trust": 0.883,
+          "relearn_recovered": 1.371,
+          "mia_auc": 0.5,
+          "seconds": 4.4,
+          "accepted": false,
+          "gate_passes": false,
+          "reject_reasons": [
+            "relearn_excess=0.734 fails <= 0.7"
+          ],
+          "gate_by_tier": {
+            "SD1": false,
+            "SD2": false,
+            "SD3": false
+          },
+          "per_owner_rmse": {
+            "Supplier A": 16.136518478393555,
+            "Supplier B": 13.718443870544434,
+            "Supplier C": 20.61849594116211,
+            "Plant-owned": 20.39429473876953
+          },
+          "relearn_excess": 0.734,
+          "relearn_start_rmse": 20.394,
+          "relearn_end_rmse": 15.993,
+          "update_steps": 240,
+          "rolled_back": false,
+          "update_seconds": 4.3608062920011434,
+          "attack_seconds": 0.8247084159993392,
+          "mia_seconds": 0.07107629100028134,
+          "attack_sensitivity": {
+            "steps": {
+              "20": 1.5,
+              "40": 1.5,
+              "60": 1.5,
+              "100": 1.3281449346292649
+            },
+            "sample_units": {
+              "4": 1.1566147628811114,
+              "8": 1.4655009895297535,
+              "16": 0.7840413678080906
+            }
+          }
+        }
+      ],
+      "chosen": {
+        "method": "npo",
+        "strength": 2.0,
+        "accepted": false,
+        "gate_passes": false,
+        "reasons": [
+          "relearn_excess=0.734 fails <= 0.7"
+        ],
+        "update_seconds": 4.3608062920011434
+      },
+      "per_owner_impact": {
+        "Supplier A": {
+          "before": 16.5615177154541,
+          "after": 16.136518478393555,
+          "delta": -0.4249992370605469
+        },
+        "Supplier B": {
+          "before": 15.37304401397705,
+          "after": 13.718443870544434,
+          "delta": -1.6546001434326172
+        },
+        "Supplier C": {
+          "before": 17.643413543701172,
+          "after": 20.61849594116211,
+          "delta": 2.9750823974609375
+        },
+        "Plant-owned": {
+          "before": 17.183029174804688,
+          "after": 20.39429473876953,
+          "delta": 3.2112655639648438
+        }
+      },
+      "cost_seconds": {
+        "scope_resolution": 0.005453000001580222,
+        "chosen_update": 4.3608062920011434,
+        "all_candidate_updates": 8.097085001001687,
+        "all_attacks_incl_oracle": 3.368765415998496,
+        "all_membership_tests_incl_oracle": 0.3017563329995028,
+        "oracle_training": 44.050524166001196,
+        "verification_total": 55.81813091600088,
+        "served_model_downtime": 0.0
+      },
+      "speedup_update_vs_oracle": 10.101463173634048
+    }
+  },
+  "exp8_primary": {
+    "accuracy": 0.8801238086049447,
+    "majority_class": 0.74525,
+    "lift": 0.1348738086049447,
+    "separability": 0.5294359513442382,
+    "feasible": true,
+    "threshold": 0.15,
+    "partition": "physically grounded"
+  },
+  "exp2": {
+    "seconds": 50.21710620799968,
+    "forget_metrics": {
+      "error": 24.68922233581543,
+      "rmse": 24.68922233581543,
+      "mae": 18.936687469482422,
+      "nasa_score": 29.146425247192383,
+      "nll": 5.218796253204346,
+      "n": 10933
+    },
+    "retain_metrics": {
+      "error": 16.759540557861328,
+      "rmse": 16.759540557861328,
+      "mae": 14.452370643615723,
+      "nasa_score": 4.1206955909729,
+      "nll": 4.653314590454102,
+      "n": 32067
+    },
+    "baseline_forget_rmse": 15.37304401397705,
+    "target_gap": 9.316178321838379
+  },
+  "exp3_4_5": {
+    "rows": [
+      {
+        "method": "gradient_ascent",
+        "strength": 0.5,
+        "forget_rmse": 19.48,
+        "retain_rmse": 20.0,
+        "F": 0.441,
+        "U": 0.859,
+        "trust": 0.583,
+        "relearn_recovered": 0.722,
+        "mia_auc": 0.505,
+        "seconds": 1.1,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "forget_score=0.441 fails >= 0.6",
+          "trust=0.583 fails >= 0.7",
+          "relearn_excess=0.338 fails <= 0.15"
+        ],
+        "gate_by_tier": {
+          "SD1": false,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 19.5105037689209,
+          "Supplier B": 19.481725692749023,
+          "Supplier C": 20.312162399291992,
+          "Plant-owned": 20.048765182495117
+        },
+        "relearn_excess": 0.338,
+        "relearn_start_rmse": 19.482,
+        "relearn_end_rmse": 16.515,
+        "update_steps": 60,
+        "rolled_back": false,
+        "update_seconds": 1.0570838750008988,
+        "attack_seconds": 0.8108554579994234,
+        "mia_seconds": 0.06055441699936637,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.595639776104766,
+            "40": 0.8302084481804161,
+            "60": 0.6898739980015157,
+            "100": 0.5083944464883196
+          },
+          "sample_units": {
+            "4": 0.0,
+            "8": 0.6609588778777535,
+            "16": 1.5
+          }
+        }
+      },
+      {
+        "method": "gradient_ascent",
+        "strength": 1.0,
+        "forget_rmse": 22.04,
+        "retain_rmse": 21.89,
+        "F": 0.715,
+        "U": 0.785,
+        "trust": 0.748,
+        "relearn_recovered": 0.809,
+        "mia_auc": 0.502,
+        "seconds": 1.6,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "utility_score=0.785 fails >= 0.85",
+          "relearn_excess=0.425 fails <= 0.15"
+        ],
+        "gate_by_tier": {
+          "SD1": false,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 21.62140464782715,
+          "Supplier B": 22.03624725341797,
+          "Supplier C": 22.055923461914062,
+          "Plant-owned": 21.92681312561035
+        },
+        "relearn_excess": 0.425,
+        "relearn_start_rmse": 22.036,
+        "relearn_end_rmse": 16.648,
+        "update_steps": 108,
+        "rolled_back": true,
+        "update_seconds": 1.567554540999481,
+        "attack_seconds": 0.7902278340006887,
+        "mia_seconds": 0.05853433300035249,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.7484407549870292,
+            "40": 0.9199115484390374,
+            "60": 0.7547259683334824,
+            "100": 0.6955169514267824
+          },
+          "sample_units": {
+            "4": 0.2326685392253332,
+            "8": 0.8146523302620986,
+            "16": 1.302588210036676
+          }
+        }
+      },
+      {
+        "method": "gradient_ascent",
+        "strength": 2.0,
+        "forget_rmse": 21.94,
+        "retain_rmse": 21.87,
+        "F": 0.705,
+        "U": 0.785,
+        "trust": 0.743,
+        "relearn_recovered": 0.82,
+        "mia_auc": 0.503,
+        "seconds": 1.5,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "utility_score=0.785 fails >= 0.85",
+          "relearn_excess=0.436 fails <= 0.15"
+        ],
+        "gate_by_tier": {
+          "SD1": false,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 21.590858459472656,
+          "Supplier B": 21.937271118164062,
+          "Supplier C": 22.050363540649414,
+          "Plant-owned": 21.91480255126953
+        },
+        "relearn_excess": 0.436,
+        "relearn_start_rmse": 21.937,
+        "relearn_end_rmse": 16.553,
+        "update_steps": 120,
+        "rolled_back": true,
+        "update_seconds": 1.468646291999903,
+        "attack_seconds": 0.8155593749997934,
+        "mia_seconds": 0.06282720799936214,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.7476951852009511,
+            "40": 0.8756135869771299,
+            "60": 0.8742368799133994,
+            "100": 0.7161506363928648
+          },
+          "sample_units": {
+            "4": 0.2774233262352626,
+            "8": 0.7885715879682543,
+            "16": 1.251561398795977
+          }
+        }
+      },
+      {
+        "method": "gradient_difference",
+        "strength": 0.5,
+        "forget_rmse": 17.3,
+        "retain_rmse": 16.86,
+        "F": 0.207,
+        "U": 1.0,
+        "trust": 0.343,
+        "relearn_recovered": 0.328,
+        "mia_auc": 0.516,
+        "seconds": 1.2,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "forget_score=0.207 fails >= 0.6",
+          "trust=0.343 fails >= 0.7"
+        ],
+        "gate_by_tier": {
+          "SD1": false,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 16.62218475341797,
+          "Supplier B": 17.30328369140625,
+          "Supplier C": 17.1202335357666,
+          "Plant-owned": 16.773555755615234
+        },
+        "relearn_excess": -0.056,
+        "relearn_start_rmse": 17.303,
+        "relearn_end_rmse": 16.67,
+        "update_steps": 60,
+        "rolled_back": false,
+        "update_seconds": 1.2083005410004262,
+        "attack_seconds": 0.7958704169996054,
+        "mia_seconds": 0.07443245899958129,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.2941122122842703,
+            "40": 0.6262550006101769,
+            "60": 0.46781847655364145,
+            "100": 0.0
+          },
+          "sample_units": {
+            "4": 0.0,
+            "8": 0.3933610770339767,
+            "16": 1.5
+          }
+        }
+      },
+      {
+        "method": "gradient_difference",
+        "strength": 1.0,
+        "forget_rmse": 19.9,
+        "retain_rmse": 16.79,
+        "F": 0.486,
+        "U": 1.0,
+        "trust": 0.654,
+        "relearn_recovered": 0.757,
+        "mia_auc": 0.517,
+        "seconds": 2.2,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "forget_score=0.486 fails >= 0.6",
+          "trust=0.654 fails >= 0.7",
+          "relearn_excess=0.373 fails <= 0.15"
+        ],
+        "gate_by_tier": {
+          "SD1": true,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 16.804189682006836,
+          "Supplier B": 19.896310806274414,
+          "Supplier C": 16.92030906677246,
+          "Plant-owned": 16.64676284790039
+        },
+        "relearn_excess": 0.373,
+        "relearn_start_rmse": 19.896,
+        "relearn_end_rmse": 16.474,
+        "update_steps": 120,
+        "rolled_back": false,
+        "update_seconds": 2.166572832999009,
+        "attack_seconds": 0.7398643340002309,
+        "mia_seconds": 0.07352454099964234,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.6478243993397412,
+            "40": 0.770436111068358,
+            "60": 0.7327729412823855,
+            "100": 0.6245154690428335
+          },
+          "sample_units": {
+            "4": 0.0,
+            "8": 0.6819298969489492,
+            "16": 1.4218382121484996
+          }
+        }
+      },
+      {
+        "method": "gradient_difference",
+        "strength": 2.0,
+        "forget_rmse": 28.03,
+        "retain_rmse": 18.46,
+        "F": 1.0,
+        "U": 0.931,
+        "trust": 0.964,
+        "relearn_recovered": 0.924,
+        "mia_auc": 0.509,
+        "seconds": 3.9,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "relearn_excess=0.540 fails <= 0.15"
+        ],
+        "gate_by_tier": {
+          "SD1": true,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 18.922576904296875,
+          "Supplier B": 28.03413200378418,
+          "Supplier C": 18.35923957824707,
+          "Plant-owned": 18.206926345825195
+        },
+        "relearn_excess": 0.54,
+        "relearn_start_rmse": 28.034,
+        "relearn_end_rmse": 16.34,
+        "update_steps": 240,
+        "rolled_back": false,
+        "update_seconds": 3.92264058299952,
+        "attack_seconds": 0.7646102500002598,
+        "mia_seconds": 0.06504379199941468,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.9702979328362149,
+            "40": 0.9038065584407122,
+            "60": 0.929994946563049,
+            "100": 0.8802085369414978
+          },
+          "sample_units": {
+            "4": 0.49855661819088165,
+            "8": 0.9108881492647735,
+            "16": 1.1156790394899472
+          }
+        }
+      },
+      {
+        "method": "npo",
+        "strength": 0.5,
+        "forget_rmse": 17.3,
+        "retain_rmse": 16.86,
+        "F": 0.206,
+        "U": 1.0,
+        "trust": 0.342,
+        "relearn_recovered": 0.566,
+        "mia_auc": 0.517,
+        "seconds": 1.3,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "forget_score=0.206 fails >= 0.6",
+          "trust=0.342 fails >= 0.7",
+          "relearn_excess=0.182 fails <= 0.15"
+        ],
+        "gate_by_tier": {
+          "SD1": false,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 16.725004196166992,
+          "Supplier B": 17.29621696472168,
+          "Supplier C": 17.062959671020508,
+          "Plant-owned": 16.76042938232422
+        },
+        "relearn_excess": 0.182,
+        "relearn_start_rmse": 17.296,
+        "relearn_end_rmse": 16.207,
+        "update_steps": 60,
+        "rolled_back": false,
+        "update_seconds": 1.344169875001171,
+        "attack_seconds": 0.8130981250014884,
+        "mia_seconds": 0.07438220899894077,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.5981216834532302,
+            "40": 0.6724549772809882,
+            "60": 0.0,
+            "100": 0.0
+          },
+          "sample_units": {
+            "4": 0.0,
+            "8": 0.430166126729588,
+            "16": 1.5
+          }
+        }
+      },
+      {
+        "method": "npo",
+        "strength": 1.0,
+        "forget_rmse": 19.56,
+        "retain_rmse": 16.51,
+        "F": 0.45,
+        "U": 1.0,
+        "trust": 0.62,
+        "relearn_recovered": 0.855,
+        "mia_auc": 0.52,
+        "seconds": 2.3,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "forget_score=0.450 fails >= 0.6",
+          "trust=0.620 fails >= 0.7",
+          "relearn_excess=0.472 fails <= 0.15"
+        ],
+        "gate_by_tier": {
+          "SD1": false,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 16.535823822021484,
+          "Supplier B": 19.563234329223633,
+          "Supplier C": 16.627399444580078,
+          "Plant-owned": 16.36471939086914
+        },
+        "relearn_excess": 0.472,
+        "relearn_start_rmse": 19.563,
+        "relearn_end_rmse": 15.979,
+        "update_steps": 120,
+        "rolled_back": false,
+        "update_seconds": 2.309291833998941,
+        "attack_seconds": 0.8070437909991597,
+        "mia_seconds": 0.05923524999889196,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.5802205095302787,
+            "40": 0.9012102009839924,
+            "60": 0.7871629887387331,
+            "100": 0.5429255714901201
+          },
+          "sample_units": {
+            "4": 0.0,
+            "8": 0.7207465724476203,
+            "16": 1.4225821186676568
+          }
+        }
+      },
+      {
+        "method": "npo",
+        "strength": 2.0,
+        "forget_rmse": 28.2,
+        "retain_rmse": 17.24,
+        "F": 1.0,
+        "U": 0.997,
+        "trust": 0.998,
+        "relearn_recovered": 0.866,
+        "mia_auc": 0.512,
+        "seconds": 4.2,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "relearn_excess=0.482 fails <= 0.15"
+        ],
+        "gate_by_tier": {
+          "SD1": true,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 17.48065757751465,
+          "Supplier B": 28.201200485229492,
+          "Supplier C": 17.270593643188477,
+          "Plant-owned": 17.010488510131836
+        },
+        "relearn_excess": 0.482,
+        "relearn_start_rmse": 28.201,
+        "relearn_end_rmse": 17.092,
+        "update_steps": 240,
+        "rolled_back": false,
+        "update_seconds": 4.225543665999794,
+        "attack_seconds": 0.7659392499990645,
+        "mia_seconds": 0.0643298329996469,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.924321275487412,
+            "40": 0.8989751694576367,
+            "60": 0.9477628811556239,
+            "100": 0.8504967216172538
+          },
+          "sample_units": {
+            "4": 0.5979667239523445,
+            "8": 0.8890830378661626,
+            "16": 1.1298883668987458
+          }
+        }
+      }
+    ],
+    "oracle_relearn": {
+      "error_start": 24.68922233581543,
+      "error_end": 21.113197326660156,
+      "error_reference": 15.37304401397705,
+      "recovered": 0.3838510691420095,
+      "steps": 60
+    },
+    "oracle_mia": 0.4815105625,
+    "baseline_mia": 0.5084955625,
+    "utility_floor": 22.625379753112796
+  },
+  "exp6_7": {
+    "chosen_method": "npo",
+    "decision": false,
+    "unlearn_seconds": 4.225543665999794,
+    "retrain_seconds": 50.21710620799968,
+    "speedup": 11.884176375235244,
+    "cost_seconds": {
+      "scope_resolution": 0.006334416999379755,
+      "chosen_update": 4.225543665999794,
+      "all_candidate_updates": 19.269804039999144,
+      "all_attacks_incl_oracle": 8.592934625999987,
+      "all_membership_tests_incl_oracle": 0.6529145009953936,
+      "oracle_training": 50.21710620799968,
+      "verification_total": 78.7327593749942,
+      "served_model_downtime": 0.0
+    },
+    "record": "results_rie/seed_46/compliance_record.json",
+    "per_owner_impact": {
+      "Supplier A": {
+        "before": 16.5615177154541,
+        "after": 17.48065757751465,
+        "delta": 0.9191398620605469
+      },
+      "Supplier B": {
+        "before": 15.37304401397705,
+        "after": 28.201200485229492,
+        "delta": 12.828156471252441
+      },
+      "Supplier C": {
+        "before": 17.643413543701172,
+        "after": 17.270593643188477,
+        "delta": -0.3728199005126953
+      },
+      "Plant-owned": {
+        "before": 17.183029174804688,
+        "after": 17.010488510131836,
+        "delta": -0.17254066467285156
+      }
+    }
+  },
+  "exp9_second_request": {
+    "owner": "Supplier A",
+    "sensitivity": "SD1",
+    "rows": [
+      {
+        "method": "gradient_ascent",
+        "strength": 0.5,
+        "forget_rmse": 19.98,
+        "retain_rmse": 19.45,
+        "F": 1.0,
+        "U": 0.863,
+        "trust": 0.927,
+        "relearn_recovered": 0.411,
+        "mia_auc": 0.521,
+        "seconds": 1.1,
+        "accepted": true,
+        "gate_passes": true,
+        "reject_reasons": [],
+        "gate_by_tier": {
+          "SD1": true,
+          "SD2": true,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 19.981130599975586,
+          "Supplier B": 18.12599754333496,
+          "Supplier C": 20.139549255371094,
+          "Plant-owned": 19.942697525024414
+        },
+        "relearn_excess": 0.3,
+        "relearn_start_rmse": 19.981,
+        "relearn_end_rmse": 18.575,
+        "update_steps": 60,
+        "rolled_back": false,
+        "update_seconds": 1.059572375001153,
+        "attack_seconds": 0.8100937920007709,
+        "mia_seconds": 0.06829545800064807,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.3673021124883008,
+            "40": 0.5518389033846443,
+            "60": 0.5026203913073064,
+            "100": 0.12516579636357958
+          },
+          "sample_units": {
+            "4": 1.376205753705528,
+            "8": 0.3457577883852745,
+            "16": 1.5
+          }
+        }
+      },
+      {
+        "method": "gradient_ascent",
+        "strength": 1.0,
+        "forget_rmse": 24.57,
+        "retain_rmse": 22.78,
+        "F": 1.0,
+        "U": 0.737,
+        "trust": 0.848,
+        "relearn_recovered": 0.704,
+        "mia_auc": 0.529,
+        "seconds": 1.7,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "utility_score=0.737 fails >= 0.85"
+        ],
+        "gate_by_tier": {
+          "SD1": false,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 24.565370559692383,
+          "Supplier B": 21.623733520507812,
+          "Supplier C": 23.276945114135742,
+          "Plant-owned": 23.34040641784668
+        },
+        "relearn_excess": 0.593,
+        "relearn_start_rmse": 24.565,
+        "relearn_end_rmse": 18.927,
+        "update_steps": 120,
+        "rolled_back": false,
+        "update_seconds": 1.7417595000006258,
+        "attack_seconds": 0.7755033329995058,
+        "mia_seconds": 0.059445041999424575,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.6405160802645363,
+            "40": 0.8092337483950238,
+            "60": 0.736644739538701,
+            "100": 0.6198334542327999
+          },
+          "sample_units": {
+            "4": 1.0909669987350834,
+            "8": 0.7370777375626858,
+            "16": 1.3175624665778904
+          }
+        }
+      },
+      {
+        "method": "gradient_ascent",
+        "strength": 2.0,
+        "forget_rmse": 26.49,
+        "retain_rmse": 24.1,
+        "F": 1.0,
+        "U": 0.696,
+        "trust": 0.821,
+        "relearn_recovered": 0.763,
+        "mia_auc": 0.529,
+        "seconds": 2.1,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "utility_score=0.696 fails >= 0.85"
+        ],
+        "gate_by_tier": {
+          "SD1": false,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 26.493640899658203,
+          "Supplier B": 23.04763412475586,
+          "Supplier C": 24.50695037841797,
+          "Plant-owned": 24.663850784301758
+        },
+        "relearn_excess": 0.652,
+        "relearn_start_rmse": 26.494,
+        "relearn_end_rmse": 18.912,
+        "update_steps": 168,
+        "rolled_back": true,
+        "update_seconds": 2.0583282919997146,
+        "attack_seconds": 0.7907642910013237,
+        "mia_seconds": 0.06682887499846402,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.7128285272213413,
+            "40": 0.8778050322883694,
+            "60": 0.7441995293907986,
+            "100": 0.7150129635493913
+          },
+          "sample_units": {
+            "4": 1.1081725188115974,
+            "8": 0.7805992480161957,
+            "16": 1.2477150796008598
+          }
+        }
+      },
+      {
+        "method": "gradient_difference",
+        "strength": 0.5,
+        "forget_rmse": 18.6,
+        "retain_rmse": 17.09,
+        "F": 0.672,
+        "U": 0.982,
+        "trust": 0.798,
+        "relearn_recovered": 0.0,
+        "mia_auc": 0.516,
+        "seconds": 1.2,
+        "accepted": true,
+        "gate_passes": true,
+        "reject_reasons": [],
+        "gate_by_tier": {
+          "SD1": true,
+          "SD2": true,
+          "SD3": true
+        },
+        "per_owner_rmse": {
+          "Supplier A": 18.603796005249023,
+          "Supplier B": 15.74636173248291,
+          "Supplier C": 17.77826499938965,
+          "Plant-owned": 17.605783462524414
+        },
+        "relearn_excess": -0.111,
+        "relearn_start_rmse": 18.604,
+        "relearn_end_rmse": 18.643,
+        "update_steps": 60,
+        "rolled_back": false,
+        "update_seconds": 1.245015083999533,
+        "attack_seconds": 0.7957522919987241,
+        "mia_seconds": 0.07075579199954518,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.05263826393286151,
+            "40": 0.4048192748579957,
+            "60": 0.015333292240334273,
+            "100": 0.0
+          },
+          "sample_units": {
+            "4": 1.4316525362785806,
+            "8": 0.0,
+            "16": 1.5
+          }
+        }
+      },
+      {
+        "method": "gradient_difference",
+        "strength": 1.0,
+        "forget_rmse": 23.33,
+        "retain_rmse": 18.65,
+        "F": 1.0,
+        "U": 0.9,
+        "trust": 0.947,
+        "relearn_recovered": 0.766,
+        "mia_auc": 0.513,
+        "seconds": 2.1,
+        "accepted": true,
+        "gate_passes": true,
+        "reject_reasons": [],
+        "gate_by_tier": {
+          "SD1": true,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 23.32545280456543,
+          "Supplier B": 18.04316520690918,
+          "Supplier C": 18.7004337310791,
+          "Plant-owned": 19.164398193359375
+        },
+        "relearn_excess": 0.654,
+        "relearn_start_rmse": 23.325,
+        "relearn_end_rmse": 18.146,
+        "update_steps": 120,
+        "rolled_back": false,
+        "update_seconds": 2.145009416999528,
+        "attack_seconds": 0.7515080419998412,
+        "mia_seconds": 0.06051549999938288,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.6868520267888615,
+            "40": 0.7628280578075431,
+            "60": 0.7218162848078956,
+            "100": 0.6006147338738104
+          },
+          "sample_units": {
+            "4": 1.1018079661614382,
+            "8": 0.6771612266478675,
+            "16": 1.4041546704265069
+          }
+        }
+      },
+      {
+        "method": "gradient_difference",
+        "strength": 2.0,
+        "forget_rmse": 37.35,
+        "retain_rmse": 24.97,
+        "F": 1.0,
+        "U": 0.672,
+        "trust": 0.804,
+        "relearn_recovered": 0.906,
+        "mia_auc": 0.495,
+        "seconds": 3.9,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "utility_score=0.672 fails >= 0.85",
+          "relearn_excess=0.795 fails <= 0.7"
+        ],
+        "gate_by_tier": {
+          "SD1": false,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 37.34595489501953,
+          "Supplier B": 26.290616989135742,
+          "Supplier C": 23.383115768432617,
+          "Plant-owned": 25.236011505126953
+        },
+        "relearn_excess": 0.795,
+        "relearn_start_rmse": 37.346,
+        "relearn_end_rmse": 18.513,
+        "update_steps": 240,
+        "rolled_back": true,
+        "update_seconds": 3.9327686659999017,
+        "attack_seconds": 0.7913114160000987,
+        "mia_seconds": 0.05869154100037122,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.9026083343251937,
+            "40": 0.9221041034021101,
+            "60": 0.8854305360790475,
+            "100": 0.838672662305907
+          },
+          "sample_units": {
+            "4": 1.0030511980740442,
+            "8": 0.8931262102493789,
+            "16": 1.117305622054301
+          }
+        }
+      },
+      {
+        "method": "npo",
+        "strength": 0.5,
+        "forget_rmse": 18.55,
+        "retain_rmse": 17.02,
+        "F": 0.653,
+        "U": 0.986,
+        "trust": 0.786,
+        "relearn_recovered": 0.0,
+        "mia_auc": 0.518,
+        "seconds": 1.3,
+        "accepted": true,
+        "gate_passes": true,
+        "reject_reasons": [],
+        "gate_by_tier": {
+          "SD1": true,
+          "SD2": true,
+          "SD3": true
+        },
+        "per_owner_rmse": {
+          "Supplier A": 18.54553985595703,
+          "Supplier B": 15.72420883178711,
+          "Supplier C": 17.668373107910156,
+          "Plant-owned": 17.52186393737793
+        },
+        "relearn_excess": -0.111,
+        "relearn_start_rmse": 18.546,
+        "relearn_end_rmse": 18.563,
+        "update_steps": 60,
+        "rolled_back": false,
+        "update_seconds": 1.347450833000039,
+        "attack_seconds": 0.7690550420011277,
+        "mia_seconds": 0.05917516599947703,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.0956884211578746,
+            "40": 0.1158028415716608,
+            "60": 0.1261374025547035,
+            "100": 0.0
+          },
+          "sample_units": {
+            "4": 1.5,
+            "8": 0.01061719920899751,
+            "16": 1.5
+          }
+        }
+      },
+      {
+        "method": "npo",
+        "strength": 1.0,
+        "forget_rmse": 21.7,
+        "retain_rmse": 17.7,
+        "F": 1.0,
+        "U": 0.948,
+        "trust": 0.974,
+        "relearn_recovered": 0.546,
+        "mia_auc": 0.514,
+        "seconds": 2.3,
+        "accepted": true,
+        "gate_passes": true,
+        "reject_reasons": [],
+        "gate_by_tier": {
+          "SD1": true,
+          "SD2": true,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 21.704505920410156,
+          "Supplier B": 17.020376205444336,
+          "Supplier C": 17.884708404541016,
+          "Plant-owned": 18.135719299316406
+        },
+        "relearn_excess": 0.435,
+        "relearn_start_rmse": 21.705,
+        "relearn_end_rmse": 18.897,
+        "update_steps": 120,
+        "rolled_back": false,
+        "update_seconds": 2.2825706669991632,
+        "attack_seconds": 0.8058981659996789,
+        "mia_seconds": 0.06626366700038488,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.671898196377624,
+            "40": 0.6920357349613764,
+            "60": 0.6044540011949234,
+            "100": 0.4711896238216263
+          },
+          "sample_units": {
+            "4": 1.215458385918743,
+            "8": 0.5511716146709306,
+            "16": 1.4509882966480951
+          }
+        }
+      },
+      {
+        "method": "npo",
+        "strength": 2.0,
+        "forget_rmse": 37.1,
+        "retain_rmse": 22.35,
+        "F": 1.0,
+        "U": 0.751,
+        "trust": 0.858,
+        "relearn_recovered": 0.867,
+        "mia_auc": 0.505,
+        "seconds": 4.3,
+        "accepted": false,
+        "gate_passes": false,
+        "reject_reasons": [
+          "utility_score=0.751 fails >= 0.85",
+          "relearn_excess=0.755 fails <= 0.7"
+        ],
+        "gate_by_tier": {
+          "SD1": false,
+          "SD2": false,
+          "SD3": false
+        },
+        "per_owner_rmse": {
+          "Supplier A": 37.10427474975586,
+          "Supplier B": 26.167285919189453,
+          "Supplier C": 19.70676040649414,
+          "Plant-owned": 20.880107879638672
+        },
+        "relearn_excess": 0.755,
+        "relearn_start_rmse": 37.104,
+        "relearn_end_rmse": 19.299,
+        "update_steps": 240,
+        "rolled_back": false,
+        "update_seconds": 4.308589250000296,
+        "attack_seconds": 0.7950250840003719,
+        "mia_seconds": 0.06505841599937412,
+        "attack_sensitivity": {
+          "steps": {
+            "20": 0.9141406277491636,
+            "40": 0.8968590629750033,
+            "60": 0.9000443905060954,
+            "100": 0.8709304021672148
+          },
+          "sample_units": {
+            "4": 1.030909988662362,
+            "8": 0.8877026042213598,
+            "16": 1.1292883935399882
+          }
+        }
+      }
+    ],
+    "accepted_any": true,
+    "blocked": false,
+    "oracle_relearn": 0.11129435508163142,
+    "separability": {
+      "accuracy": 0.8886242464253109,
+      "majority_class": 0.7907500000000001,
+      "lift": 0.09787424642531084,
+      "separability": 0.4677383341711392,
+      "feasible": true,
+      "threshold": 0.15
+    },
+    "feasibility": "separable (0.468)"
+  },
+  "exp10_attribution": {
+    "owner_influence": {
+      "Supplier A": 0.2640414599344355,
+      "Supplier B": 0.2628978194034284,
+      "Supplier C": 0.2401674714054727,
+      "Plant-owned": 0.23289324925666338
+    },
+    "owner_groups": {
+      "Supplier A": "UG-11",
+      "Supplier B": "UG-24",
+      "Supplier C": "UG-31",
+      "Plant-owned": "UG-40"
+    },
+    "owner_seconds": 0.07350670900086698,
+    "prediction_ms": 209.8662919997878,
+    "top_channels": [
+      {
+        "channel": 13,
+        "influence": -0.15516427159309387
+      },
+      {
+        "channel": 6,
+        "influence": -0.15400663018226624
+      },
+      {
+        "channel": 15,
+        "influence": 0.1379779875278473
+      },
+      {
+        "channel": 8,
+        "influence": -0.07025420665740967
+      },
+      {
+        "channel": 4,
+        "influence": 0.06836472451686859
+      },
+      {
+        "channel": 17,
+        "influence": -0.06486672163009644
+      },
+      {
+        "channel": 0,
+        "influence": -0.064785435795784
+      },
+      {
+        "channel": 19,
+        "influence": 0.057828325778245926
+      }
+    ],
+    "channel_names": [
+      "setting_1",
+      "setting_2",
+      "setting_3",
+      "s_1",
+      "s_2",
+      "s_3",
+      "s_4",
+      "s_5",
+      "s_6",
+      "s_7",
+      "s_8",
+      "s_9",
+      "s_10",
+      "s_11",
+      "s_12",
+      "s_13",
+      "s_14",
+      "s_15",
+      "s_16",
+      "s_17",
+      "s_18",
+      "s_19",
+      "s_20",
+      "s_21"
+    ],
+    "precision": {
+      "target_group": "UG-24",
+      "rank_of_target": 2,
+      "n_owners": 4,
+      "top1_correct": false,
+      "influences": {
+        "Supplier A": 0.264,
+        "Supplier B": 0.2629,
+        "Supplier C": 0.2402,
+        "Plant-owned": 0.2329
+      },
+      "seconds": 0.07729241699962586
+    }
+  },
+  "exp8_entangled": {
+    "accuracy": 0.8237501351340835,
+    "majority_class": 0.82425,
+    "lift": -0.0004998648659165772,
+    "separability": 0.0,
+    "feasible": false,
+    "threshold": 0.15,
+    "partition": "arbitrary ranges",
+    "policy": "refused before unlearning: separability 0.000 < 0.15, so the owner's influence cannot be removed without degrading owners with the same physics; route to retraining",
+    "blocked": true
+  },
+  "total_seconds": 425.08229445899997
+}

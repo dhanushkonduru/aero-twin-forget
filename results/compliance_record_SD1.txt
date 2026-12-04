@@ -1,0 +1,28 @@
+==================================================================
+  CERTIFICATE OF ERASURE
+==================================================================
+  Requesting party      : Plant-owned
+  Unlearning group      : UG-40 (SD1)
+  Scope resolved in     : 5.5 ms
+  Assets removed        : 130
+  Readings removed      : 26901
+  Assets retained       : 330
+
+  Procedure             : npo at strength 1.0
+  Attempts required     : 3
+
+  VERIFICATION
+    ForgetScore         : 1.000
+    UtilityScore        : 0.984
+    Trust               : 0.992
+    Relearn recovered   : 0.106
+    Membership AUC      : 0.32
+
+  Gate decision         : ACCEPTED
+
+  OPERATIONAL COST
+    Selective removal   : 2.8 s
+    Full retraining     : 53.6 s
+    Speed-up            : 19.0x
+    Monitoring halted   : no
+==================================================================

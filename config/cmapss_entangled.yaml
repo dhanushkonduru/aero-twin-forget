@@ -1,0 +1,114 @@
+# NASA C-MAPSS turbofan degradation — domain configuration.
+# Everything domain-specific about this dataset lives in this file and in
+# adapters/cmapss.py. No other module in the project reads it.
+
+domain: cmapss_entangled
+description: FD001 with arbitrary unit-range ownership. Owners are
+  physically identical; retained as the entanglement failure case.
+
+source:
+  path: data/cmapss
+  subset: FD001
+
+schema:
+  entity_column: unit          # one engine unit = one digital twin
+  time_column: cycle
+  # 21 sensor channels + 3 operational settings, as delivered by NASA
+  settings: [setting_1, setting_2, setting_3]
+  sensors:
+    - s_1
+    - s_2
+    - s_3
+    - s_4
+    - s_5
+    - s_6
+    - s_7
+    - s_8
+    - s_9
+    - s_10
+    - s_11
+    - s_12
+    - s_13
+    - s_14
+    - s_15
+    - s_16
+    - s_17
+    - s_18
+    - s_19
+    - s_20
+    - s_21
+  # channels that are constant across FD001 and carry no signal
+  drop_constant: true
+
+task:
+  type: regression
+  target: rul
+  # piecewise-linear RUL: degradation is not observable while healthy,
+  # so RUL is capped. 125 is the value used throughout the C-MAPSS literature.
+  rul_cap: 125
+  window: 30                   # sliding window length in cycles
+  stride: 1
+
+model:
+  head: gaussian               # predict mean and variance -> log-likelihood
+  hidden: 96
+  layers: 2
+  dropout: 0.2
+  lr: 0.001
+  epochs: 60
+  early_stop_patience: 15
+  min_epochs: 30             # both baseline and oracle must converge alike
+  beta_nll: 0.5              # see models/rul_lstm.py:beta_nll
+  batch_size: 128
+  min_variance: 1.0e-4
+
+# Ownership metadata. Not present in the public dataset; assigned here.
+# This is the layer that makes selective forgetting possible at all.
+ownership:
+  - units: [1, 20]
+    owner: Supplier A
+    department: Assembly
+    sensitivity: SD1
+    contract: "2023, renewing"
+    unlearning_group: UG-11
+  - units: [21, 40]
+    owner: Supplier B
+    department: Assembly
+    sensitivity: SD3
+    contract: "2024, terminating"
+    unlearning_group: UG-24
+  - units: [41, 70]
+    owner: Supplier C
+    department: Finishing
+    sensitivity: SD2
+    contract: "2023, renewing"
+    unlearning_group: UG-31
+  - units: [71, 100]
+    owner: Plant-owned
+    department: Utilities
+    sensitivity: SD1
+    contract: "n/a"
+    unlearning_group: UG-40
+
+# Sensitivity tier -> unlearning strength. A legal classification selecting
+# a numerical operating point; this mapping is aspect 4 of the disclosure.
+sensitivity_strength:
+  SD1: 0.5
+  SD2: 1.0
+  SD3: 2.0
+
+# Acceptance thresholds enforced by the deployment gate.
+gate:
+  min_forget_score: 0.60       # target-set error must inflate substantially
+  min_utility_score: 0.85      # retained-set accuracy must be largely intact
+  min_trust: 0.70              # harmonic mean of the two
+  max_relearn_excess: 0.15     # recovery may exceed the oracle by at most this
+  max_mia_auc: 0.60            # membership discrimination near chance
+  max_retries: 3               # strength escalations before giving up
+
+verification:
+  relearn_steps: 50
+  relearn_sample_units: 5
+  mia_holdout_units: 10
+
+seed: 42

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+data/cmapss/
+checkpoints/*.pt
+checkpoints/*.db
+.DS_Store
+!service/vendor/
+
+# manuscript package: videos are large binaries, add them deliberately
+Manuscript-AeroTwinForget/3_Execution videos/*.mp4

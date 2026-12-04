@@ -1,0 +1,101 @@
+# NASA C-MAPSS turbofan degradation - primary configuration.
+#
+# Ownership is grounded in physics, not assigned arbitrarily. Each owner
+# supplies engines from a different C-MAPSS subset, and the subsets differ in
+# operating regime and fault mode:
+#
+#   FD001  one operating condition,  HPC degradation
+#   FD003  one operating condition,  HPC + fan degradation
+#   FD002  six operating conditions, HPC degradation
+#
+# Measured separability of Supplier B from the rest of the fleet is 0.529
+# (linear-probe accuracy 0.880 against a 0.745 majority class), above the 0.15
+# feasibility threshold. The arbitrary unit-range partition in
+# config/cmapss_entangled.yaml measures 0.000 and is kept as the failure case.
+
+domain: cmapss
+description: Turbofan degradation, multi-subset fleet with physically
+  grounded ownership
+
+source:
+  path: data/cmapss
+  subsets:
+    - {name: FD001, id_offset: 1000}
+    - {name: FD003, id_offset: 3000}
+    - {name: FD002, id_offset: 2000}
+
+schema:
+  entity_column: unit
+  time_column: cycle
+  settings: [setting_1, setting_2, setting_3]
+  sensors: [s_1, s_2, s_3, s_4, s_5, s_6, s_7, s_8, s_9, s_10, s_11,
+            s_12, s_13, s_14, s_15, s_16, s_17, s_18, s_19, s_20, s_21]
+  drop_constant: true
+  # FD002 cycles through six operating conditions with very different sensor
+  # levels; z-scoring globally would swamp the degradation signal, so
+  # statistics are computed within operating condition.
+  normalise_per_condition: true
+
+task:
+  type: regression
+  target: rul
+  rul_cap: 125
+  window: 30
+  stride: 2
+
+model:
+  head: gaussian
+  hidden: 96
+  layers: 2
+  dropout: 0.2
+  lr: 0.001
+  epochs: 60
+  early_stop_patience: 15
+  min_epochs: 30
+  beta_nll: 0.5
+  batch_size: 256
+  min_variance: 1.0e-4
+
+ownership:
+  - {subset: FD001, units: [1, 100],   owner: Supplier A,  department: Assembly,
+     sensitivity: SD1, contract: "2023, renewing",    unlearning_group: UG-11}
+  - {subset: FD003, units: [1, 100],   owner: Supplier B,  department: Assembly,
+     sensitivity: SD3, contract: "2024, terminating", unlearning_group: UG-24}
+  - {subset: FD002, units: [1, 130],   owner: Supplier C,  department: Finishing,
+     sensitivity: SD2, contract: "2023, renewing",    unlearning_group: UG-31}
+  - {subset: FD002, units: [131, 260], owner: Plant-owned, department: Utilities,
+     sensitivity: SD1, contract: "n/a",               unlearning_group: UG-40}
+
+sensitivity_strength: {SD1: 0.5, SD2: 1.0, SD3: 2.0}
+
+# The governance tier of the request selects the acceptance thresholds, so a
+# routine low-sensitivity withdrawal and a high-sensitivity one are not held
+# to the same evidential standard. SD3 demands erasure that survives an
+# adversarial recovery attempt; SD1 accepts strong suppression.
+#
+# require_separability: when the owner's data cannot be told apart from the
+# retained data, an edit that degrades the owner necessarily degrades retained
+# owners with the same physics, and the aggregate utility score can hide it
+# (the routine Plant-owned request at separability 0.017 degraded Supplier C
+# by 2.6 cycles RMSE). The request is then refused before any unlearning and
+# routed to retraining. It is a per-tier setting so a policy can relax it.
+gate:
+  max_retries: 3
+  tiers:
+    SD1: {min_forget_score: 0.45, min_utility_score: 0.85, min_trust: 0.55,
+          max_relearn_excess: 0.70, max_mia_auc: 0.65,
+          require_separability: true}
+    SD2: {min_forget_score: 0.55, min_utility_score: 0.85, min_trust: 0.65,
+          max_relearn_excess: 0.45, max_mia_auc: 0.60,
+          require_separability: true}
+    SD3: {min_forget_score: 0.60, min_utility_score: 0.85, min_trust: 0.70,
+          max_relearn_excess: 0.15, max_mia_auc: 0.55,
+          require_separability: true}
+
+verification:
+  relearn_steps: 60
+  relearn_lr: 0.0005
+  relearn_sample_units: 8
+  mia_holdout_units: 12
+
+seed: 42

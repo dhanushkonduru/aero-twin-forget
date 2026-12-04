@@ -1,0 +1,12 @@
+# twin-forget — tested versions (Python 3.11+, CUDA / Apple MPS / CPU)
+torch>=2.4
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+xgboost>=2.0
+PyYAML>=6.0
+SQLAlchemy>=2.0
+matplotlib>=3.8
+fastapi>=0.110
+uvicorn>=0.29
+paho-mqtt>=2.0

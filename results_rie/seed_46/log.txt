@@ -1,0 +1,219 @@
+
+========================================================================
+  EXPERIMENT 1 — BASELINE MODEL
+========================================================================
+fleet: 460 assets, 43000 windows, 24 channels, 6 operating conditions  (seed 46)
+knowledge repository: 99110 provenance-stamped objects
+
+      owner unlearning_group sensitivity  readings  assets
+ Supplier A            UG-11         SD1     20631     100
+ Supplier B            UG-24         SD3     24720     100
+ Supplier C            UG-31         SD2     26858     130
+Plant-owned            UG-40         SD1     26901     130 
+
+  epoch   1  train NLL 444.860   val RMSE  26.45   val NLL   4.768  *
+  epoch   5  train NLL  70.256   val RMSE  20.83   val NLL   4.581  *
+  epoch  10  train NLL  63.603   val RMSE  20.39   val NLL   4.672
+  epoch  15  train NLL  58.802   val RMSE  19.73   val NLL   4.592
+  epoch  20  train NLL  55.115   val RMSE  19.73   val NLL   4.637
+  epoch  25  train NLL  50.964   val RMSE  19.89   val NLL   4.721
+  epoch  30  train NLL  47.487   val RMSE  20.31   val NLL   4.998
+  early stop at epoch 34 (no improvement for 15 epochs)
+  restored best checkpoint from epoch 19 (val RMSE 18.53, val NLL 4.514)
+
+baseline trained in 64.9s (best epoch 19)
+owner         group        RMSE     MAE
+Supplier A    UG-11       16.56   14.53
+Supplier B    UG-24       15.37   13.29
+Supplier C    UG-31       17.64   15.25
+Plant-owned   UG-40       17.18   14.81
+FLEET                     16.74   14.48
+
+========================================================================
+  EXPERIMENT 2-8 — HIGH-SENSITIVITY REQUEST — Supplier B
+========================================================================
+Supplier B -> group UG-24 (SD3, strength 2.0): 100 assets, 24720 readings to forget, 74390 retained [resolved in 6.3 ms]
+separability 0.529 (accuracy 0.880 vs majority 0.745)  ->  FEASIBLE
+  feasibility policy: separable (0.529)
+oracle: training on 32067 retained windows (360 assets); 10933 windows from 100 assets withheld entirely
+  epoch   1  train NLL 548.928   val RMSE  41.84   val NLL   5.180  *
+  epoch   5  train NLL  71.617   val RMSE  21.99   val NLL   4.688
+  epoch  10  train NLL  65.204   val RMSE  21.35   val NLL   4.788  *
+  epoch  15  train NLL  59.568   val RMSE  19.91   val NLL   4.739  *
+  epoch  20  train NLL  54.104   val RMSE  19.18   val NLL   4.794  *
+  epoch  25  train NLL  48.293   val RMSE  21.21   val NLL   5.186
+  epoch  30  train NLL  44.106   val RMSE  19.93   val NLL   5.225
+  epoch  35  train NLL  40.670   val RMSE  20.51   val NLL   5.347
+  early stop at epoch 35 (no improvement for 15 epochs)
+  restored best checkpoint from epoch 20 (val RMSE 19.18, val NLL 4.794)
+
+oracle for UG-24: forget-set error 24.69, retain-set error 16.76, trained in 50.2s
+Supplier B RMSE  baseline  15.37  ->  oracle  24.69   (target gap +9.32)
+oracle floor: relearn: 24.69 -> 21.11 (reference 15.37), recovered 38%, MIA AUC 0.482 (baseline MIA AUC 0.508, 100 unseen reference engines)
+
+  gradient_ascent        s=0.5  F=0.44 U=0.86 T=0.58  relearn=0.72 excess=+0.34 MIA=0.51  reject
+  gradient_ascent        s=1.0  F=0.72 U=0.78 T=0.75  relearn=0.81 excess=+0.42 MIA=0.50  reject
+  gradient_ascent        s=2.0  F=0.70 U=0.79 T=0.74  relearn=0.82 excess=+0.44 MIA=0.50  reject
+  gradient_difference    s=0.5  F=0.21 U=1.00 T=0.34  relearn=0.33 excess=-0.06 MIA=0.52  reject
+  gradient_difference    s=1.0  F=0.49 U=1.00 T=0.65  relearn=0.76 excess=+0.37 MIA=0.52  reject
+  gradient_difference    s=2.0  F=1.00 U=0.93 T=0.96  relearn=0.92 excess=+0.54 MIA=0.51  reject
+  npo                    s=0.5  F=0.21 U=1.00 T=0.34  relearn=0.57 excess=+0.18 MIA=0.52  reject
+  npo                    s=1.0  F=0.45 U=1.00 T=0.62  relearn=0.86 excess=+0.47 MIA=0.52  reject
+  npo                    s=2.0  F=1.00 U=1.00 T=1.00  relearn=0.87 excess=+0.48 MIA=0.51  reject
+
+best candidate: npo at strength 2.0
+gate: REJECTED — relearn_excess=0.482 fails <= 0.15
+
+==================================================================
+  ERASURE DECISION RECORD
+==================================================================
+  Requesting party      : Supplier B
+  Unlearning group      : UG-24 (SD3)
+  Scope resolved in     : 6.3 ms
+  Assets removed        : 100
+  Readings removed      : 24720
+  Assets retained       : 360
+  Separability          : separable (0.529)
+
+  Procedure             : npo at strength 2.0
+  Attempts required     : 3
+
+  VERIFICATION
+    ForgetScore         : 1.000
+    UtilityScore        : 0.997
+    Trust               : 0.998
+    Relearn recovered   : 0.866
+    Membership AUC      : 0.512
+
+  Gate decision         : REJECTED
+
+  OPERATIONAL COST
+    Selective removal   : 4.2 s
+    Full retraining     : 50.2 s
+    Speed-up            : 11.9x
+    Monitoring halted   : no
+==================================================================
+
+owner            before    after   change
+Supplier A        16.56    17.48    +0.92
+Supplier B        15.37    28.20   +12.83  <- withdrawn
+Supplier C        17.64    17.27    -0.37
+Plant-owned       17.18    17.01    -0.17
+
+========================================================================
+  EXPERIMENT 9 — SECOND REQUEST — routine withdrawal by Supplier A
+========================================================================
+Supplier A -> group UG-11 (SD1, strength 0.5): 100 assets, 20631 readings to forget, 78479 retained [resolved in 6.2 ms]
+separability 0.468 (accuracy 0.889 vs majority 0.791)  ->  FEASIBLE
+  feasibility policy: separable (0.468)
+
+oracle for UG-11: forget-set error 19.60, retain-set error 19.27, trained in 45.7s
+Supplier A RMSE  baseline  16.56  ->  oracle  19.60   (target gap +3.04)
+oracle floor: relearn: 19.60 -> 19.26 (reference 16.56), recovered 11%, MIA AUC 0.521 (baseline MIA AUC 0.519, 100 unseen reference engines)
+
+  gradient_ascent        s=0.5  F=1.00 U=0.86 T=0.93  relearn=0.41 excess=+0.30 MIA=0.52  ACCEPT
+  gradient_ascent        s=1.0  F=1.00 U=0.74 T=0.85  relearn=0.70 excess=+0.59 MIA=0.53  reject
+  gradient_ascent        s=2.0  F=1.00 U=0.70 T=0.82  relearn=0.76 excess=+0.65 MIA=0.53  reject
+  gradient_difference    s=0.5  F=0.67 U=0.98 T=0.80  relearn=0.00 excess=-0.11 MIA=0.52  ACCEPT
+  gradient_difference    s=1.0  F=1.00 U=0.90 T=0.95  relearn=0.77 excess=+0.65 MIA=0.51  ACCEPT
+  gradient_difference    s=2.0  F=1.00 U=0.67 T=0.80  relearn=0.91 excess=+0.79 MIA=0.50  reject
+  npo                    s=0.5  F=0.65 U=0.99 T=0.79  relearn=0.00 excess=-0.11 MIA=0.52  ACCEPT
+  npo                    s=1.0  F=1.00 U=0.95 T=0.97  relearn=0.55 excess=+0.43 MIA=0.51  ACCEPT
+  npo                    s=2.0  F=1.00 U=0.75 T=0.86  relearn=0.87 excess=+0.76 MIA=0.51  reject
+
+best candidate: npo at strength 1.0
+gate: ACCEPTED — released to inference path
+
+==================================================================
+  ERASURE DECISION RECORD
+==================================================================
+  Requesting party      : Supplier A
+  Unlearning group      : UG-11 (SD1)
+  Scope resolved in     : 6.2 ms
+  Assets removed        : 100
+  Readings removed      : 20631
+  Assets retained       : 360
+  Separability          : separable (0.468)
+
+  Procedure             : npo at strength 1.0
+  Attempts required     : 3
+
+  VERIFICATION
+    ForgetScore         : 1.000
+    UtilityScore        : 0.948
+    Trust               : 0.974
+    Relearn recovered   : 0.546
+    Membership AUC      : 0.514
+
+  Gate decision         : ACCEPTED
+
+  OPERATIONAL COST
+    Selective removal   : 2.3 s
+    Full retraining     : 45.7 s
+    Speed-up            : 20.0x
+    Monitoring halted   : no
+==================================================================
+
+owner            before    after   change
+Supplier A        16.56    21.70    +5.14  <- withdrawn
+Supplier B        15.37    17.02    +1.65
+Supplier C        17.64    17.88    +0.24
+Plant-owned       17.18    18.14    +0.95
+
+========================================================================
+  EXPERIMENT 9b — THIRD REQUEST — routine withdrawal by Plant-owned, which shares FD002 physics with Supplier C
+========================================================================
+Plant-owned -> group UG-40 (SD1, strength 0.5): 130 assets, 26901 readings to forget, 72209 retained [resolved in 5.5 ms]
+separability 0.017 (accuracy 0.735 vs majority 0.731)  ->  NOT FEASIBLE
+  feasibility policy: refused before unlearning: separability 0.017 < 0.15, so the owner's influence cannot be removed without degrading owners with the same physics; route to retraining
+  REQUEST REFUSED before unlearning; candidates below are diagnostic only
+
+oracle for UG-40: forget-set error 21.12, retain-set error 18.69, trained in 44.1s
+Plant-owned RMSE  baseline  17.18  ->  oracle  21.12   (target gap +3.94)
+oracle floor: relearn: 21.12 -> 18.61 (reference 17.18), recovered 64%, MIA AUC 0.484 (baseline MIA AUC 0.517, 253 unseen reference engines)
+
+  npo                    s=0.5  F=0.12 U=1.00 T=0.21  relearn=1.50 excess=+0.86 MIA=0.51  reject
+  npo                    s=1.0  F=0.32 U=1.00 T=0.49  relearn=1.50 excess=+0.86 MIA=0.51  reject
+  npo                    s=2.0  F=0.81 U=0.96 T=0.88  relearn=1.37 excess=+0.73 MIA=0.50  reject
+
+best candidate: npo at strength 2.0
+gate: REJECTED — relearn_excess=0.734 fails <= 0.7  [not released: request refused at feasibility]
+
+
+owner            before    after   change
+Supplier A        16.56    16.14    -0.42
+Supplier B        15.37    13.72    -1.65
+Supplier C        17.64    20.62    +2.98
+Plant-owned       17.18    20.39    +3.21  <- withdrawn
+
+========================================================================
+  EXPERIMENT 10 — KNOWLEDGE ATTRIBUTION — whose data drove this prediction?
+========================================================================
+attribution (learned_information_gain, 74 ms)
+  contributing owners:
+    Supplier A     UG-11    26.4%  #######
+    Supplier B     UG-24    26.3%  #######
+    Supplier C     UG-31    24.0%  ######
+    Plant-owned    UG-40    23.3%  ######
+
+attribution (integrated_gradients, 210 ms)
+  prediction for asset 3001: 100.1 cycles remaining
+  contributing channels:
+    s_11         -0.155  ####
+    s_4          -0.154  ####
+    s_13          0.138  ###
+    s_6          -0.070  #
+    s_2           0.068  #
+
+  target UG-24 ranked 2 of 4 by influence  (not top-1)
+
+========================================================================
+  EXPERIMENT 8b — ENTANGLEMENT FAILURE BOUNDARY (second partition)
+========================================================================
+physically grounded partition : separability 0.529 (accuracy 0.880 vs majority 0.745)  ->  FEASIBLE
+arbitrary unit-range partition: separability 0.000 (accuracy 0.824 vs majority 0.824)  ->  NOT FEASIBLE
+  policy for an SD3 request on it: refused before unlearning: separability 0.000 < 0.15, so the owner's influence cannot be removed without degrading owners with the same physics; route to retraining
+
+
+total runtime 7.1 min
+written: results_rie/seed_46/run_all.json
